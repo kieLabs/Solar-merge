@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#09141a">
+<meta name="description" content="Solar Merge — a cheerful nine-world merge puzzle featuring Pluto and the eight planets, rolling physics, offline modes and local saves.">
+<title>Solar Merge — GAMERKie</title>
+<style> 
+:root{
+  color-scheme:light;
+  --sky:#1c3c75;--sky2:#101c3a;--blue:#668be8;--blue2:#4e65bd;
+  --pink:#f65a9d;--gold:#ffbf35;--ink:#e8f2ff;--muted:#9fb5df;
+  --white:#fffdf7;--shadow:0 12px 30px rgba(0,0,0,.35)
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08132d;font-family:Inter,ui-rounded,"Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+body{display:flex;justify-content:center;align-items:stretch;overscroll-behavior:none;background:radial-gradient(ellipse at 50% 0%,#243f79 0%,#0c1837 55%,#050a1a 100%)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
+.app{position:relative;width:min(100%,520px);height:100%;height:100dvh;min-height:0;padding:calc(8px + env(safe-area-inset-top)) 11px calc(7px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,rgba(94,142,255,.24),transparent 45%),linear-gradient(155deg,#182f60 0%,#111a3b 58%,#090f25 100%);}
+.app:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1.3px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 82%)}
+.topbar,.hud,.evolution-panel,.footer-controls{position:relative;z-index:2;flex-shrink:0}
+.topbar{height:47px;display:flex;align-items:center;gap:8px}
+.brand-mark{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#bceeff);border:3px solid #fff;box-shadow:0 4px 0 #2996df,0 6px 13px rgba(0,77,143,.2);color:#0875c8;font-weight:1000;font-size:16px;letter-spacing:-2px;text-shadow:0 1px #fff}
+.brand-copy{min-width:0;flex:1;text-align:center;line-height:1.02}
+.brand-copy strong{display:block;font-size:clamp(18px,5vw,24px);font-weight:1000;letter-spacing:-.8px;color:#fff;text-shadow:0 2px 0 #334d9c,0 4px 0 #101b55,0 6px 10px rgba(0,0,0,.4)}
+.brand-copy strong span{color:#ffdf4b}.brand-copy small{display:block;margin-top:4px;color:#fff;font-size:7px;font-weight:950;letter-spacing:2px;text-shadow:0 1px 3px #2688bf}
+.top-actions{display:flex;gap:5px}
+.icon-btn{width:37px;height:37px;border:2px solid #fff;border-radius:50%;background:linear-gradient(145deg,#fff,#d6f5ff);display:grid;place-items:center;font-size:16px;box-shadow:0 4px 0 #238bcf,0 6px 11px rgba(0,67,124,.16);color:#1478bc}
+.icon-btn:active,.power-btn:active,.primary-btn:active,.secondary-btn:active{transform:translateY(1px) scale(.97)}
+.hud{display:grid;grid-template-columns:1fr 1fr 48px 40px;gap:7px;height:57px;padding:4px 7px;border:2px solid rgba(255,255,255,.94);border-radius:30px 38px 28px 36px;background:linear-gradient(180deg,#fff 0%,#f8f3ff 100%);box-shadow:0 5px 0 rgba(142,128,205,.24),0 8px 18px rgba(100,88,155,.12)}
+.stat{position:relative;min-width:0;padding:6px 8px;border:0;border-radius:14px;background:transparent;overflow:hidden;text-align:center}
+.stat-label{display:block;font-size:7px;font-weight:1000;letter-spacing:1.2px;color:#4a86ad}
+.stat-value{display:block;margin-top:3px;font-variant-numeric:tabular-nums;font-size:clamp(18px,5vw,22px);line-height:1;font-weight:1000;color:#13558e;white-space:nowrap}
+.stat.score .stat-value{color:#f39a12;text-shadow:0 1px #fff}.next-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1px}
+.next-world{display:grid;place-items:center;width:100%;height:35px;line-height:1;filter:drop-shadow(0 2px 2px rgba(50,100,130,.2))}.next-world-canvas{display:block;width:34px;height:34px;max-width:100%;object-fit:contain}
+.field-wrap{position:relative;z-index:1;flex:1;min-height:190px;overflow:hidden;border-radius:29px;border:4px solid rgba(255,255,255,.96);background:radial-gradient(ellipse at 50% 0%,rgba(73,111,195,.42),transparent 48%),linear-gradient(180deg,#101b3a 0%,#111934 50%,#070d20 100%);box-shadow:inset 0 0 0 2px rgba(137,166,255,.18),0 8px 0 rgba(39,57,112,.7),0 15px 28px rgba(0,0,0,.32);isolation:isolate}
+.field-wrap:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.44;background:radial-gradient(ellipse at 15% 12%,rgba(255,255,255,.95),transparent 22%),radial-gradient(ellipse at 88% 31%,rgba(255,255,255,.8),transparent 24%),linear-gradient(90deg,transparent 49.8%,rgba(255,255,255,.13) 50%,transparent 50.2%)}
+#gameCanvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.canvas-glow{position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 25px rgba(255,255,255,.22)}
+.combo-toast{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;color:#fff;font-size:clamp(19px,6vw,28px);font-weight:1000;font-style:italic;-webkit-text-stroke:1px #ed7a22;text-shadow:0 3px 0 #a54a15,0 6px 14px rgba(0,70,120,.25);letter-spacing:1px;white-space:nowrap;transition:opacity .15s,transform .15s}
+.combo-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.evolution-panel{height:75px;min-height:75px;padding:7px 7px 5px;border:2px solid rgba(169,194,255,.85);border-radius:20px;background:linear-gradient(180deg,#1b2d58,#101a39);box-shadow:0 4px 0 #091229,0 8px 16px rgba(0,0,0,.24);overflow:hidden}
+.evolution-title{text-align:center;font-size:7px;line-height:1;font-weight:1000;letter-spacing:1.6px;color:#ffcf65;margin-bottom:5px;text-shadow:0 1px #1a2445}
+.evolution-track{height:47px;display:flex;align-items:center;justify-content:flex-start;gap:2px;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}.evolution-track::-webkit-scrollbar{display:none}
+.evolution-world{width:auto;min-width:0;flex:0 0 clamp(21px,5.1vw,28px);display:grid;place-items:center;line-height:1;font-size:clamp(12px,3vw,18px);filter:drop-shadow(0 2px 1px rgba(0,0,0,.35));transform:translateY(var(--bob,0))}
+ .evolution-world:nth-child(4n+1){font-size:clamp(14px,4.2vw,21px)}
+.evolution-canvas{display:block;width:clamp(17px,5.4vw,28px);height:clamp(17px,5.4vw,28px);max-width:100%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(95,62,53,.14))}
+.evolution-arrow{flex:0 0 5px;text-align:center;color:#ffce67;font-size:10px;font-weight:1000;text-shadow:0 1px #0c1530}
+.footer-controls{display:flex;align-items:center;justify-content:center;gap:9px;min-height:43px}
+.power-group{display:flex;justify-content:center;gap:7px;width:100%;min-width:0}
+.power-btn{height:42px;min-width:0;flex:1;max-width:145px;display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 10px;border:2px solid #fff;border-radius:24px;background:linear-gradient(180deg,#fff,#e8f8ff);box-shadow:0 4px 0 #47a6d8,0 6px 12px rgba(30,100,160,.12);text-align:left;transition:transform .12s,opacity .12s,border-color .12s;color:#1a6398}
+.power-btn:disabled{opacity:.5;cursor:not-allowed}.power-btn.active{border-color:#ffcf45;box-shadow:0 0 0 2px rgba(255,207,69,.3),0 4px 0 #dc9225}
+.power-icon{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:50%;background:#e4f7ff;font-size:16px}
+.power-copy{min-width:0;line-height:1.05}.power-copy b{display:block;font-size:9px;font-weight:1000;letter-spacing:.8px}.power-copy small{display:block;margin-top:3px;color:#6091b4;font-size:7px;font-weight:900}
+.tip{display:none}
+.overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(16,93,145,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);transition:opacity .18s}
+.overlay.hidden{display:none}.dialog{width:min(100%,340px);padding:23px 19px 18px;border:3px solid #fff;border-radius:27px;background:linear-gradient(155deg,#f3f6ff,#dce8ff 82%);box-shadow:0 10px 0 rgba(39,57,112,.8),0 24px 65px rgba(0,0,0,.4);text-align:center;position:relative;overflow:hidden;color:#203b78}
+.dialog:before{content:"";position:absolute;left:-50px;right:-50px;top:-94px;height:170px;background:radial-gradient(ellipse,rgba(83,204,255,.25),transparent 68%);pointer-events:none}.dialog>*{position:relative}
+.dialog-worlds{font-size:39px;letter-spacing:3px;filter:drop-shadow(0 4px 4px rgba(0,70,100,.16));margin-bottom:5px}
+.dialog h1{font-size:clamp(28px,8vw,37px);line-height:1;margin:5px 0 8px;font-weight:1000;letter-spacing:-1px;color:#ffad23;text-shadow:0 2px 0 #fff,0 4px 0 #b86c17,0 7px 12px rgba(0,70,110,.14)}
+.dialog .subtitle{margin:0 auto 17px;max-width:265px;color:#5484a6;font-size:12px;line-height:1.55}
+.primary-btn,.secondary-btn{width:100%;min-height:47px;padding:12px 17px;border-radius:16px;font-weight:1000;letter-spacing:1px;font-size:12px;transition:transform .12s,filter .12s}
+.primary-btn{color:#fff;background:linear-gradient(180deg,#ffcf47,#f39a18);box-shadow:0 5px 0 #bf7011,inset 0 1px rgba(255,255,255,.65)}
+.secondary-btn{margin-top:9px;background:linear-gradient(180deg,#fff,#e7f7ff);border:2px solid #fff;box-shadow:0 3px 0 #9acfe9;color:#2878a7}.secondary-btn[hidden]{display:none!important}.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}.mode-btn{min-height:34px;padding:7px 6px;border:2px solid #fff;border-radius:12px;background:linear-gradient(180deg,#fff,#f4eaff);box-shadow:0 3px 0 #b9a9db;color:#61518f;font-size:9px;font-weight:1000;letter-spacing:.45px}.mode-btn:active{transform:translateY(1px)}
+.home-actions{display:flex;gap:9px}.home-actions .secondary-btn{width:50%;padding-left:7px;padding-right:7px}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 17px}.stat-tile{padding:12px 8px;border-radius:14px;background:rgba(64,103,180,.12);border:1px solid rgba(78,117,206,.22)}.stat-tile small{display:block;color:#5d8eb0;font-size:8px;letter-spacing:1px;font-weight:900}.stat-tile b{display:block;margin-top:6px;font-size:21px;color:#ed9b18;font-variant-numeric:tabular-nums}.evolution-world.is-current{background:#ffe6a4;border-radius:12px;outline:2px solid #ffbe35;filter:drop-shadow(0 2px 3px rgba(190,120,20,.25));transform:translateY(-2px) scale(1.08)}
+.dialog-note{display:block;margin-top:14px;color:#79a2bd;font-size:9px;font-weight:900;letter-spacing:1.1px}
+.result-row{display:flex;gap:9px;margin:14px 0 17px}.result-box{flex:1;padding:10px 7px;background:rgba(64,103,180,.12);border:1px solid rgba(78,117,206,.22);border-radius:13px}.result-box small{display:block;color:#5d8eb0;font-size:8px;letter-spacing:1.3px;font-weight:900}.result-box b{display:block;margin-top:5px;font-size:22px;color:#ed9b18;font-variant-numeric:tabular-nums}
+.how-list{margin:13px 0 17px;padding:0;list-style:none;text-align:left;color:#477b9e;font-size:11px;line-height:1.5}.how-list li{display:flex;gap:9px;margin:9px 0;align-items:flex-start}.how-list i{font-style:normal;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#dff5ff;display:grid;place-items:center;color:#1688ca;font-weight:1000}
+.tiny-footer{position:relative;z-index:1;text-align:center;color:rgba(255,255,255,.82);font-size:7px;font-weight:950;letter-spacing:1.5px;flex-shrink:0;text-shadow:0 1px 3px #399bd0}
+@media (min-height:820px){.app{gap:9px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}.field-wrap{max-height:710px}.evolution-panel{height:81px;min-height:81px}.evolution-track{height:52px}}
+@media (max-height:650px){.app{min-height:0;gap:5px;padding-top:4px;padding-bottom:4px}.topbar{height:37px}.brand-mark{width:32px;height:32px}.icon-btn{width:32px;height:32px}.hud{height:49px;padding:2px 6px}.stat{padding:5px}.stat-value{font-size:18px}.field-wrap{min-height:165px;border-radius:20px}.evolution-panel{height:58px;min-height:58px;padding:4px 6px}.evolution-title{font-size:6px;margin-bottom:2px}.evolution-track{height:38px}.evolution-world{font-size:17px}.evolution-arrow{font-size:8px;flex-basis:6px}.footer-controls{min-height:34px}.power-btn{height:33px;min-width:100px;padding:3px 7px}.power-icon{height:24px;width:24px;flex-basis:24px;font-size:15px}.power-copy b{font-size:8px}.power-copy small{font-size:7px}.tiny-footer{display:none}}
+@media (max-height:520px){.app{gap:3px;padding-top:3px;padding-bottom:3px}.topbar{height:33px}.brand-mark{width:29px;height:29px}.hud{height:43px}.field-wrap{min-height:125px}.evolution-panel{height:51px;min-height:51px}.evolution-track{height:32px}.evolution-world{font-size:15px}.evolution-canvas{width:clamp(16px,4.8vw,24px);height:clamp(16px,4.8vw,24px)}.evolution-arrow{flex-basis:5px;font-size:7px}.footer-controls{min-height:30px}.power-btn{height:29px}.overlay{padding:8px}.dialog{width:min(100%,360px);max-height:calc(100dvh - 16px);overflow-y:auto;padding:10px 14px;border-radius:18px}.dialog-worlds{font-size:25px;margin-bottom:1px}.dialog h1{font-size:24px;margin:2px 0 4px}.dialog .subtitle{font-size:10px;line-height:1.35;margin-bottom:8px}.mode-grid{gap:5px;margin-top:6px}.mode-btn{min-height:30px;font-size:8px;padding:5px}.primary-btn,.secondary-btn{min-height:35px;padding:8px 12px;font-size:10px;border-radius:11px}.secondary-btn{margin-top:5px}.dialog-note{margin-top:7px;font-size:7px}.result-row{margin:7px 0 9px;gap:7px}.result-box{padding:6px}.result-box b{font-size:17px;margin-top:3px}.how-list{margin:7px 0 9px;font-size:9px;line-height:1.3}.how-list li{gap:7px;margin:5px 0}.how-list i{width:19px;height:19px;flex-basis:19px;border-radius:6px}}
+@media (min-width:700px){body{align-items:center}.app{height:min(96dvh,900px);border:2px solid rgba(255,255,255,.65);border-radius:30px;box-shadow:var(--shadow)}.field-wrap{max-height:710px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">☄</div>
+    <div class="brand-copy"><strong>Solar <span>Merge</span></strong><small id="modeLabel">CLASSIC MODE · DROP • MERGE • GROW</small></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="pauseBtn" aria-label="Pause game" title="Pause">Ⅱ</button>
+      <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Sound">🔊</button>
+      <button class="icon-btn" id="fullBtn" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="Game stats">
+    <div class="stat score"><span class="stat-label">🏆 COSMIC SCORE</span><strong class="stat-value" id="scoreValue">0</strong></div>
+    <div class="stat"><span class="stat-label">👑 BEST RECORD</span><strong class="stat-value" id="bestValue">0</strong></div>
+    <div class="stat next-stat"><span class="stat-label">NEXT</span><span class="next-world" id="nextWorld" aria-label="Next celestial body"><canvas class="next-world-canvas" width="64" height="64" aria-hidden="true"></canvas></span></div>
+    <div class="stat next-stat"><span class="stat-label">AFTER</span><span class="next-world" id="afterWorld" aria-label="Celestial body after next"><canvas class="next-world-canvas" width="64" height="64" aria-hidden="true"></canvas></span></div>
+  </section>
+
+  <section class="field-wrap" id="fieldWrap" aria-label="Solar system merge play area">
+    <canvas id="gameCanvas" role="img" aria-label="Cosmic game board. Move your finger or mouse and release to drop a celestial body. Merge matching planets to discover the next world."></canvas>
+    <div class="canvas-glow"></div>
+    <div class="combo-toast" id="comboToast">NICE MERGE!</div>
+
+  </section>
+
+  <section class="evolution-panel" aria-label="Nine-world evolution from Pluto to Jupiter">
+    <div class="evolution-title">9 WORLDS · PLUTO TO JUPITER · SMALL TO BIG</div>
+    <div class="evolution-track" id="evolutionTrack" aria-label="Nine planetary worlds ordered by diameter from smallest to largest"></div>
+  </section>
+
+    <div class="overlay" id="homeOverlay">
+      <div class="dialog">
+        <div class="dialog-worlds">🪐 🌍 🪐</div>
+        <h1>SOLAR MERGE</h1>
+        <p class="subtitle">Merge nine smiling worlds — Pluto and the eight planets — from the smallest to mighty Jupiter. Drop, bounce, roll and combine matching planets!</p>
+        <button class="primary-btn" id="playBtn">▶ &nbsp; CLASSIC GAME</button>
+        <div class="mode-grid" aria-label="Choose game mode">
+          <button class="mode-btn" id="dailyModeBtn">📅 DAILY</button>
+          <button class="mode-btn" id="zenModeBtn">🧘 ZEN</button>
+          <button class="mode-btn" id="timeModeBtn">⏱ TIME ATTACK</button>
+          <button class="mode-btn" id="precisionModeBtn">🎯 PRECISION 35</button>
+        </div>
+        <button class="secondary-btn" id="continueBtn" hidden>↪ &nbsp; CONTINUE SAVED GAME</button>
+        <div class="home-actions">
+          <button class="secondary-btn" id="howBtn">HOW TO PLAY</button>
+          <button class="secondary-btn" id="statsBtn">🏆 STATS</button>
+        </div>
+        <span class="dialog-note">✦ &nbsp; FREE TO PLAY · NO INTERNET NEEDED &nbsp; ✦</span>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="pauseOverlay">
+      <div class="dialog">
+        <div class="dialog-worlds">⏸️</div>
+        <h1>PAUSED</h1>
+        <p class="subtitle">Take a breather. Your planet pile is waiting.</p>
+        <button class="primary-btn" id="resumeBtn">▶ &nbsp; RESUME</button>
+        <button class="secondary-btn" id="restartBtn">↻ &nbsp; RESTART GAME</button>
+        <button class="secondary-btn" id="pauseHomeBtn">⌂ &nbsp; HOME</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="overOverlay">
+      <div class="dialog">
+        <div class="dialog-worlds">🪐 ✨ 🌌</div>
+        <h1>GAME OVER</h1>
+        <p class="subtitle">Your cosmic chain has ended! Clear the orbit, merge smarter and beat your high score.</p>
+        <div class="result-row">
+          <div class="result-box"><small>YOUR SCORE</small><b id="finalScore">0</b></div>
+          <div class="result-box"><small>BEST SCORE</small><b id="finalBest">0</b></div>
+        </div>
+        <button class="primary-btn" id="reviveBtn" hidden>💖 &nbsp; FREE REVIVE</button>
+        <button class="primary-btn" id="againBtn">↻ &nbsp; PLAY AGAIN</button>
+        <button class="secondary-btn" id="overHomeBtn">⌂ &nbsp; HOME</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="statsOverlay">
+      <div class="dialog">
+        <div class="dialog-worlds">🏆 🪐 ⭐</div>
+        <h1>YOUR STATS</h1>
+        <p class="subtitle">Your personal cosmic merge record on this device.</p>
+        <div class="stat-grid">
+          <div class="stat-tile"><small>GAMES PLAYED</small><b id="statGames">0</b></div>
+          <div class="stat-tile"><small>BEST SCORE</small><b id="statBest">0</b></div>
+          <div class="stat-tile"><small>WORLDS MERGED</small><b id="statMerges">0</b></div>
+          <div class="stat-tile"><small>TOP CELESTIAL BODY</small><b id="statTopWorld">Pluto</b></div>
+        </div>
+        <button class="secondary-btn" id="soundSettingBtn">🔊 SOUND: ON</button>
+        <button class="secondary-btn" id="vibrationBtn">📳 VIBRATION: ON</button>
+        <button class="primary-btn" id="statsBackBtn">BACK TO MENU</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="howOverlay">
+      <div class="dialog">
+        <div class="dialog-worlds">🪐 ✨ 🌍</div>
+        <h1>HOW TO PLAY</h1>
+        <ul class="how-list">
+          <li><i>1</i><span><b>AIM:</b> Move your finger or mouse left and right.</span></li>
+          <li><i>2</i><span><b>DROP:</b> Release to drop the named planet into the orbit chamber.</span></li>
+          <li><i>3</i><span><b>MERGE:</b> Two identical celestial bodies merge into the next body in the size chain and award points.</span></li>
+          <li><i>4</i><span><b>DON'T TOP OUT:</b> Keep the pile below the dotted danger line.</span></li>
+          <li><i>5</i><span><b>UNDO:</b> Reverse your last drop once per run. Gravity Pulse clears a tight cluster; Swap changes your current world.</span></li>
+          <li><i>✦</i><span><b>MODES:</b> Daily gives the same planet sequence for the day, Zen removes the danger line, Time Attack is 120 seconds, and Precision ends after 35 drops.</span></li>
+        </ul>
+        <button class="primary-btn" id="howPlayBtn">GOT IT — PLAY!</button>
+        <button class="secondary-btn" id="howBackBtn">BACK</button>
+      </div>
+    </div>
+
+  <section class="footer-controls" aria-label="Power-ups">
+    <div class="power-group">
+      <button class="power-btn" id="bombBtn" aria-label="Use gravity pulse power-up">
+        <span class="power-icon">☄️</span><span class="power-copy"><b>PULSE</b><small id="bombCount">2 LEFT</small></span>
+      </button>
+      <button class="power-btn" id="undoBtn" aria-label="Undo last drop">
+        <span class="power-icon">↶</span><span class="power-copy"><b>UNDO</b><small id="undoCount">1 LEFT</small></span>
+      </button>
+      <button class="power-btn" id="swapBtn" aria-label="Swap current celestial body">
+        <span class="power-icon">🔄</span><span class="power-copy"><b>SWAP</b><small id="swapCount">3 LEFT</small></span>
+      </button>
+    </div>
+    <div class="tip"><span>👆</span>MOVE &amp; RELEASE<br>TO DROP</div>
+  </section>
+  <footer class="tiny-footer">GAMERKie ORIGINAL · EXPLORE THE COSMOS · MERGE THE UNIVERSE</footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  // All visuals and audio are generated locally. No remote assets or network calls.
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('gameCanvas');
+  const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+  const scoreEl = $('scoreValue');
+  const bestEl = $('bestValue');
+  const nextEl = $('nextWorld');
+  const comboToast = $('comboToast');
+  const overlays = {
+    home: $('homeOverlay'), pause: $('pauseOverlay'), over: $('overOverlay'), how: $('howOverlay'), stats: $('statsOverlay')
+  };
+
+  const CELESTIAL_BODIES = [
+    { name: 'Pluto', kind: 'dwarf planet', diameterKm: 2377, radius: 22, points: 10, colors: ['#f8dfc4','#c88e70','#80574f'] },
+    { name: 'Mercury', kind: 'planet', diameterKm: 4879, radius: 27, points: 20, colors: ['#d9d4ce','#96969a','#4e5360'] },
+    { name: 'Mars', kind: 'planet', diameterKm: 6779, radius: 32, points: 40, colors: ['#ffc09a','#d66c50','#7e3b39'] },
+    { name: 'Venus', kind: 'planet', diameterKm: 12104, radius: 37, points: 80, colors: ['#fff0b5','#d8a85e','#93603c'] },
+    { name: 'Earth', kind: 'planet', diameterKm: 12742, radius: 42, points: 160, colors: ['#a5edff','#2479d5','#103d82'] },
+    { name: 'Neptune', kind: 'planet', diameterKm: 49244, radius: 48, points: 320, colors: ['#a4d9ff','#3478dc','#112f91'] },
+    { name: 'Uranus', kind: 'planet', diameterKm: 50724, radius: 54, points: 640, colors: ['#c9ffff','#70cbd7','#287c9e'] },
+    { name: 'Saturn', kind: 'planet', diameterKm: 116460, radius: 61, points: 1280, colors: ['#fff0bd','#cda66d','#866044'] },
+    { name: 'Jupiter', kind: 'planet', diameterKm: 139820, radius: 69, points: 2560, colors: ['#ffe6c7','#c88961','#77483e'] }
+  ];
+
+  const CONFIG = {
+    // A fixed 120 Hz simulation keeps contacts stable on 60/90/120 Hz screens.
+    gravity: 1480,
+    restitution: 0.13,
+    airDrag: 0.9992,
+    wallBounce: 0.12,
+    contactFriction: 0.78,
+    angularAirDrag: 0.018,
+    maxAngularSpeed: 18,
+    collisionPasses: 5,
+    maxBodies: 38,
+    maxParticles: 100,
+    fixedStep: 1 / 120,
+    maxSubSteps: 6,
+    maxFrame: 0.075,
+    dangerGrace: 2.5
+  };
+
+  let width = 360;
+  let height = 520;
+  let dpr = 1;
+  let bodies = [];
+  let particles = [];
+  let score = 0;
+  let best = readBest();
+  let currentLevel = 0;
+  let nextLevel = 0;
+  let afterNextLevel = 0;
+  let gameMode = 'classic';
+  let dropCount = 0;
+  let modeTimer = 120;
+  let dailyKey = '';
+  let dailyDeck = [];
+  let dailyCursor = 0;
+  let undoSnapshot = null;
+  let undoUsed = false;
+  let reviveUsed = false;
+  let completedThisRun = false;
+  let bombs = 2;
+  let swaps = 3;
+  let combo = 0;
+  let lastMergeAt = -10;
+  let elapsed = 0;
+  let dangerTime = 0;
+  let state = 'home';
+  let soundOn = true;
+  let audioContext = null;
+  let bombMode = false;
+  let pointerDown = false;
+  let pointerX = width / 2;
+  let dropCooldown = 0;
+  let idCounter = 1;
+  let accumulator = 0;
+  let lastFrame = 0;
+  let toastTimer = 0;
+  let resizeTimer = 0;
+  let currentTime = 0;
+  let lastDropAt = -10;
+  let lastFrameStats = { steps: 0, bodies: 0 };
+  const SAVE_KEY = 'solarMergeSave';
+  const STATS_KEY = 'solarMergeStats';
+  let autosaveClock = 0;
+  let persistenceDirty = false;
+  let modeHudClock = 0;
+  let stats = readStats();
+  let vibrationOn = readPreference('solarMergeVibration', true);
+
+  function readBest() {
+    try { return Math.max(0, Number(localStorage.getItem('solarMergeBest')) || 0); }
+    catch (_) { return 0; }
+  }
+  function saveBest() {
+    try { localStorage.setItem('solarMergeBest', String(best)); } catch (_) { /* storage can be unavailable */ }
+  }
+  function readPreference(key, fallback) {
+    try { const value = localStorage.getItem(key); return value === null ? fallback : value === 'true'; }
+    catch (_) { return fallback; }
+  }
+  function readStats() {
+    const empty = { gamesPlayed: 0, gamesCompleted: 0, totalMerges: 0, topLevel: 0, bestCombo: 0 };
+    try {
+      const value = JSON.parse(localStorage.getItem(STATS_KEY) || 'null');
+      if (!value || typeof value !== 'object') return empty;
+      return {
+        gamesPlayed: Math.max(0, Number(value.gamesPlayed) || 0),
+        gamesCompleted: Math.max(0, Number(value.gamesCompleted) || 0),
+        totalMerges: Math.max(0, Number(value.totalMerges) || 0),
+        topLevel: clamp(Math.floor(Number(value.topLevel) || 0), 0, CELESTIAL_BODIES.length - 1),
+        bestCombo: Math.max(0, Number(value.bestCombo) || 0)
+      };
+    } catch (_) { return empty; }
+  }
+  function saveStats() {
+    try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (_) { /* storage can be unavailable */ }
+  }
+  function updateStatsScreen() {
+    $('statGames').textContent = formatNumber(stats.gamesPlayed);
+    $('statBest').textContent = formatNumber(best);
+    $('statMerges').textContent = formatNumber(stats.totalMerges);
+    $('statTopWorld').textContent = CELESTIAL_BODIES[stats.topLevel].name;
+  }
+  function updatePreferenceButtons() {
+    $('soundSettingBtn').textContent = `${soundOn ? '🔊' : '🔇'} SOUND: ${soundOn ? 'ON' : 'OFF'}`;
+    $('vibrationBtn').textContent = `${vibrationOn ? '📳' : '🔕'} VIBRATION: ${vibrationOn ? 'ON' : 'OFF'}`;
+    $('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+    $('soundBtn').setAttribute('aria-label', soundOn ? 'Turn sound off' : 'Turn sound on');
+  }
+  function readSavedRun() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+      if (!saved || ![4].includes(saved.version) || !Array.isArray(saved.bodies) || saved.bodies.length > CONFIG.maxBodies) return null;
+      return saved;
+    } catch (_) { return null; }
+  }
+  function updateContinueButton() {
+    const button = $('continueBtn');
+    if (button) button.hidden = !readSavedRun();
+  }
+  function clearSavedRun() {
+    try { localStorage.removeItem(SAVE_KEY); } catch (_) { /* storage can be unavailable */ }
+    updateContinueButton();
+  }
+  function deferSaveRun() { persistenceDirty = true; }
+  function saveRun() {
+    if (state !== 'playing' && state !== 'paused') return;
+    const snapshot = {
+      version: 4, score, best, bombs, swaps, currentLevel, nextLevel, afterNextLevel,
+      gameMode, dropCount, modeTimer, undoUsed, undoSnapshot, reviveUsed, completedThisRun,
+      dailyKey, dailyCursor, elapsed, dangerTime, combo, lastMergeAt, idCounter,
+      bodies: bodies.map(body => ({ id: body.id, x: body.x, y: body.y, vx: body.vx, vy: body.vy, level: body.level, age: body.age, angle: body.angle || 0, angularVelocity: body.angularVelocity || 0 }))
+    };
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot)); } catch (_) { /* storage can be unavailable */ }
+    updateContinueButton();
+  }
+  function continueGame() {
+    const saved = readSavedRun();
+    if (!saved) { clearSavedRun(); return; }
+    const validNumber = (v, fallback = 0) => Number.isFinite(Number(v)) ? Number(v) : fallback;
+    score = Math.max(0, validNumber(saved.score));
+    best = Math.max(readBest(), validNumber(saved.best));
+    bombs = clamp(Math.floor(validNumber(saved.bombs)), 0, 9);
+    swaps = clamp(Math.floor(validNumber(saved.swaps)), 0, 9);
+    currentLevel = clamp(Math.floor(validNumber(saved.currentLevel)), 0, CELESTIAL_BODIES.length - 1);
+    nextLevel = clamp(Math.floor(validNumber(saved.nextLevel)), 0, CELESTIAL_BODIES.length - 1);
+    afterNextLevel = clamp(Math.floor(validNumber(saved.afterNextLevel, nextLevel)), 0, CELESTIAL_BODIES.length - 1);
+    gameMode = ['classic','daily','zen','time','precision'].includes(saved.gameMode) ? saved.gameMode : 'classic';
+    dailyKey = gameMode === 'daily' ? String(saved.dailyKey || new Date().toISOString().slice(0,10).replace(/-/g,'')) : '';
+    if (gameMode === 'daily') { buildDailyDeck(dailyKey); dailyCursor = clamp(Math.floor(validNumber(saved.dailyCursor)), 0, dailyDeck.length); }
+    else { dailyDeck = []; dailyCursor = 0; }
+    dropCount = Math.max(0, Math.floor(validNumber(saved.dropCount)));
+    modeTimer = clamp(validNumber(saved.modeTimer, 120), 0, 120);
+    undoUsed = !!saved.undoUsed;
+    reviveUsed = !!saved.reviveUsed;
+    completedThisRun = !!saved.completedThisRun;
+    undoSnapshot = saved.undoSnapshot && Array.isArray(saved.undoSnapshot.bodies) ? saved.undoSnapshot : null;
+    elapsed = Math.max(0, validNumber(saved.elapsed));
+    dangerTime = clamp(validNumber(saved.dangerTime), 0, CONFIG.dangerGrace);
+    combo = Math.max(0, Math.floor(validNumber(saved.combo)));
+    lastMergeAt = validNumber(saved.lastMergeAt, -10);
+    bodies = saved.bodies.map((item, index) => {
+      const level = clamp(Math.floor(validNumber(item.level)), 0, CELESTIAL_BODIES.length - 1);
+      const radius = worldRadius(level);
+      return {
+        id: Math.max(1, Math.floor(validNumber(item.id, index + 1))),
+        x: clamp(validNumber(item.x, width / 2), radius + 7, width - radius - 7),
+        y: clamp(validNumber(item.y, height / 2), radius + 5, height - radius - 8),
+        vx: clamp(validNumber(item.vx), -900, 900), vy: clamp(validNumber(item.vy), -900, 900),
+        level, radius, mass: radius * radius, age: Math.max(0, validNumber(item.age)),
+        angle: validNumber(item.angle), prevAngle: validNumber(item.angle),
+        prevX: clamp(validNumber(item.x, width / 2), radius + 7, width - radius - 7),
+        prevY: clamp(validNumber(item.y, height / 2), radius + 5, height - radius - 8),
+        angularVelocity: clamp(validNumber(item.angularVelocity), -CONFIG.maxAngularSpeed, CONFIG.maxAngularSpeed)
+      };
+    });
+    idCounter = Math.max(Math.floor(validNumber(saved.idCounter, 1)), ...bodies.map(body => body.id + 1), 1);
+    particles = []; pointerDown = false; bombMode = false; dropCooldown = 0.15; autosaveClock = 0;
+    state = 'playing'; hideOverlays(); updateHud(); updateStatsScreen(); lastFrame = 0;
+    tone(480, .07, 'sine', .015, 620);
+  }
+  function formatNumber(n) { return Math.floor(n).toLocaleString('en-US'); }
+  function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+  function randomUnit() { return Math.random(); }
+  function randomInt(max) { return Math.floor(randomUnit() * max); }
+  function worldRadius(level) { return CELESTIAL_BODIES[clamp(level, 0, CELESTIAL_BODIES.length - 1)].radius; }
+  function worldEmoji(level) { return level >= CELESTIAL_BODIES.length - 1 ? '✦' : '✧'; }
+
+  function updateHud() {
+    scoreEl.textContent = formatNumber(score);
+    bestEl.textContent = formatNumber(best);
+    paintPreviewBody(nextEl, nextLevel, 25);
+    $('bombCount').textContent = `${bombs} LEFT`;
+    $('swapCount').textContent = `${swaps} LEFT`;
+    $('undoCount').textContent = undoUsed || !undoSnapshot ? 'USED' : '1 LEFT';
+    $('bombBtn').disabled = bombs <= 0 || state !== 'playing';
+    $('swapBtn').disabled = swaps <= 0 || state !== 'playing';
+    $('undoBtn').disabled = !undoSnapshot || undoUsed || state !== 'playing';
+    $('bombBtn').classList.toggle('active', bombMode);
+    const modeNames = {classic:'CLASSIC', daily:'DAILY CHALLENGE', zen:'ZEN MODE', time:'TIME ATTACK', precision:'PRECISION 35'};
+    const modeStatus = gameMode === 'time' ? ` · ${Math.ceil(modeTimer)}s` : gameMode === 'precision' ? ` · ${Math.min(35,dropCount)}/35 DROPS` : '';
+    $('modeLabel').textContent = `${modeNames[gameMode] || 'CLASSIC'}${modeStatus} · DROP • MERGE • GROW`;
+    paintPreviewBody($('nextWorld'), nextLevel, 25);
+    paintPreviewBody($('afterWorld'), afterNextLevel, 22);
+    document.querySelectorAll('.evolution-world[data-level]').forEach(node => {
+      node.classList.toggle('is-current', Number(node.dataset.level) === currentLevel);
+    });
+  }
+
+  function showOverlay(name) {
+    Object.entries(overlays).forEach(([key, node]) => node.classList.toggle('hidden', key !== name));
+  }
+  function hideOverlays() { Object.values(overlays).forEach(node => node.classList.add('hidden')); }
+
+  function getAudio() {
+    if (!soundOn) return null;
+    if (!audioContext) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      try { audioContext = new AudioCtx(); } catch (_) { return null; }
+    }
+    if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+    return audioContext;
+  }
+  function tone(frequency, duration = 0.08, type = 'sine', volume = 0.035, endFrequency = null) {
+    const ac = getAudio();
+    if (!ac) return;
+    try {
+      const oscillator = ac.createOscillator();
+      const gain = ac.createGain();
+      const now = ac.currentTime;
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, now);
+      if (endFrequency) oscillator.frequency.exponentialRampToValueAtTime(Math.max(1, endFrequency), now + duration);
+      gain.gain.setValueAtTime(volume, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      oscillator.connect(gain); gain.connect(ac.destination);
+      oscillator.start(now); oscillator.stop(now + duration + 0.01);
+    } catch (_) { /* audio is optional */ }
+  }
+  function playDropSound() { tone(175, 0.07, 'sine', 0.028, 88); }
+  function playMergeSound(level) {
+    const base = 330 + Math.min(level, 8) * 42;
+    tone(base, 0.10, 'sine', 0.045, base * 1.55);
+    window.setTimeout(() => tone(base * 1.5, 0.13, 'triangle', 0.027, base * 2), 42);
+  }
+  function playBombSound() { tone(120, 0.24, 'sawtooth', 0.035, 48); }
+
+  function reviveGame() {
+    if (state !== 'over' || reviveUsed || !['classic','daily'].includes(gameMode)) return false;
+    const dangerLine = 132;
+    const threatening = bodies.filter(body => body.y - body.radius < dangerLine);
+    if (!threatening.length && bodies.length) {
+      const highest = bodies.slice().sort((a, b) => (a.y - a.radius) - (b.y - b.radius)).slice(0, 2);
+      const ids = new Set(highest.map(body => body.id));
+      bodies = bodies.filter(body => !ids.has(body.id));
+    } else {
+      const ids = new Set(threatening.map(body => body.id));
+      bodies = bodies.filter(body => !ids.has(body.id));
+    }
+    reviveUsed = true; dangerTime = 0; state = 'playing'; dropCooldown = .35; bombMode = false;
+    hideOverlays(); updateHud(); saveRun(); showCombo('ONE MORE ORBIT!');
+    tone(520, .12, 'sine', .03, 840);
+    if (vibrationOn && navigator.vibrate) { try { navigator.vibrate([20, 35, 20]); } catch (_) {} }
+    lastFrame = 0;
+    return true;
+  }
+
+  function newBody(x, y, level, vx = 0, vy = 0) {
+    const radius = worldRadius(level);
+    const mass = Math.max(1, radius * radius);
+    const angle = (randomUnit() - .5) * .22;
+    return { id: idCounter++, x, y, prevX: x, prevY: y, vx, vy, radius, level, mass, age: 0,
+      angle, prevAngle: angle,
+      // A small initial spin makes the surface markings visibly rotate in flight.
+      angularVelocity: (randomUnit() < .5 ? -1 : 1) * (2.8 + randomUnit() * 1.8),
+      sleeping: false };
+  }
+  function weightedLevel(unlock, random = Math.random) {
+    const weights = [];
+    for (let i = 0; i <= unlock; i++) weights.push(Math.max(5, (unlock + 2 - i) * 7));
+    let pick = random() * weights.reduce((sum, value) => sum + value, 0);
+    for (let i = 0; i < weights.length; i++) { pick -= weights[i]; if (pick <= 0) return i; }
+    return 0;
+  }
+  function buildDailyDeck(key) {
+    dailyKey = String(key || new Date().toISOString().slice(0,10).replace(/-/g,''));
+    let seed = Number(dailyKey) >>> 0;
+    const nextRandom = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+    dailyDeck = new Array(600);
+    for (let i = 0; i < dailyDeck.length; i++) {
+      const unlock = i > 500 ? 8 : i > 400 ? 7 : i > 300 ? 6 : i > 210 ? 5 : i > 120 ? 4 : i > 50 ? 3 : 2;
+      dailyDeck[i] = weightedLevel(unlock, nextRandom);
+    }
+    dailyCursor = 0;
+  }
+  function randomStartLevel() {
+    if (gameMode === 'daily' && dailyDeck.length) return dailyDeck[Math.min(dailyCursor++, dailyDeck.length - 1)];
+    const unlock = score > 12000 ? 8 : score > 7000 ? 7 : score > 4000 ? 6 : score > 2200 ? 5 : score > 1000 ? 4 : score > 500 ? 3 : 2;
+    return weightedLevel(unlock, randomUnit);
+  }
+  function createFreshPreview() {
+    currentLevel = nextLevel;
+    nextLevel = afterNextLevel;
+    afterNextLevel = randomStartLevel();
+    paintPreviewBody(nextEl, nextLevel, 25);
+    paintPreviewBody($('afterWorld'), afterNextLevel, 22);
+  }
+  function resetGame() {
+    bodies = []; particles = []; score = 0; bombs = 2; swaps = 3; combo = 0;
+    accumulator = 0; lastFrame = 0; persistenceDirty = false; autosaveClock = 0;
+    lastMergeAt = -10; elapsed = 0; dangerTime = 0; dropCooldown = 0; dropCount = 0; modeTimer = 120;
+    bombMode = false; pointerDown = false; idCounter = 1; lastDropAt = -10; undoSnapshot = null; undoUsed = false; reviveUsed = false; completedThisRun = false;
+    if (gameMode === 'daily') buildDailyDeck(new Date().toISOString().slice(0, 10).replace(/-/g, ''));
+    else { dailyDeck = []; dailyCursor = 0; dailyKey = ''; }
+    nextLevel = 0; afterNextLevel = randomStartLevel(); createFreshPreview();
+    pointerX = width / 2;
+    updateHud();
+  }
+  function startGame(mode = 'classic') {
+    gameMode = ['classic','daily','zen','time','precision'].includes(mode) ? mode : 'classic';
+    clearSavedRun();
+    resetGame(); state = 'playing';
+    stats.gamesPlayed++; saveStats(); updateStatsScreen();
+    hideOverlays(); updateHud(); saveRun(); tone(480, 0.07, 'sine', 0.018, 620);
+  }
+  function goHome() {
+    if (state === 'playing' || state === 'paused') saveRun();
+    state = 'home'; bombMode = false; pointerDown = false; showOverlay('home'); updateHud(); updateContinueButton();
+  }
+  function pauseGame() {
+    if (state !== 'playing') return;
+    state = 'paused'; pointerDown = false; bombMode = false; showOverlay('pause'); updateHud(); saveRun();
+  }
+  function resumeGame() {
+    if (state !== 'paused') return;
+    state = 'playing'; hideOverlays(); lastFrame = 0; updateHud();
+  }
+  function endGame() {
+    if (state !== 'playing') return;
+    state = 'over'; bombMode = false; pointerDown = false;
+    if (score > best) { best = score; saveBest(); }
+    if (!completedThisRun) { stats.gamesCompleted++; completedThisRun = true; }
+    saveStats(); clearSavedRun(); updateStatsScreen();
+    $('reviveBtn').hidden = !(['classic','daily'].includes(gameMode) && !reviveUsed);
+    $('finalScore').textContent = formatNumber(score);
+    $('finalBest').textContent = formatNumber(best);
+    updateHud(); showOverlay('over');
+    tone(260, 0.35, 'triangle', 0.035, 80);
+    if (vibrationOn && navigator.vibrate) { try { navigator.vibrate([35, 45, 90]); } catch (_) {} }
+  }
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const oldWidth = width, oldHeight = height;
+    width = rect.width; height = rect.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (bodies.length && oldWidth > 0) {
+      const scaleX = width / oldWidth;
+      const scaleY = height / oldHeight;
+      for (const body of bodies) {
+        body.x = clamp(body.x * scaleX, body.radius + 7, width - body.radius - 7);
+        body.y = clamp(body.y * scaleY, body.radius + 5, height - body.radius - 8);
+        body.vx *= scaleX; body.vy *= scaleY;
+      }
+    }
+    pointerX = clamp(pointerX * (width / Math.max(oldWidth, 1)), 20, width - 20);
+  }
+
+  function dropCelestialBody() {
+    if (state !== 'playing' || dropCooldown > 0) return false;
+    if (bodies.length >= CONFIG.maxBodies) { showCombo('ORBIT CHAMBER FULL!'); endGame(); return false; }
+    const radius = worldRadius(currentLevel);
+    const x = clamp(pointerX, radius + 9, width - radius - 9);
+    const y = 56 + radius * 0.18;
+    // Prevent an impossible spawn when the pile reaches the release zone.
+    const blocked = bodies.some(body => Math.hypot(body.x - x, body.y - y) < body.radius + radius + 1);
+    if (blocked) {
+      // The player can still release at another position; do not consume the world.
+      return false;
+    }
+    undoSnapshot = {
+      score, currentLevel, nextLevel, afterNextLevel, dropCount, modeTimer, bombs, swaps, combo, lastMergeAt,
+      bodies: bodies.map(body => ({ ...body }))
+    };
+    bodies.push(newBody(x, y, currentLevel, 0, 75));
+    dropCount++;
+    createFreshPreview(); dropCooldown = 0.34; lastDropAt = elapsed;
+    playDropSound();
+    if (vibrationOn && navigator.vibrate) { try { navigator.vibrate(8); } catch (_) {} }
+    updateHud(); saveRun();
+    if (gameMode === 'precision' && dropCount >= 35) endGame();
+    return true;
+  }
+
+  function undoLastDrop() {
+    if (state !== 'playing' || !undoSnapshot || undoUsed) return false;
+    const snap = undoSnapshot;
+    score = snap.score; currentLevel = snap.currentLevel; nextLevel = snap.nextLevel; afterNextLevel = snap.afterNextLevel;
+    dropCount = snap.dropCount; modeTimer = snap.modeTimer; bombs = snap.bombs; swaps = snap.swaps; combo = snap.combo; lastMergeAt = snap.lastMergeAt;
+    bodies = snap.bodies.map(body => ({ ...body }));
+    undoUsed = true; undoSnapshot = null; particles = []; bombMode = false; dropCooldown = 0.18;
+    updateHud(); saveRun(); showCombo('UNDO!'); tone(420, .09, 'sine', .025, 260);
+    return true;
+  }
+
+  function swapCelestialBody() {
+    if (state !== 'playing' || swaps <= 0 || dropCooldown > 0) return;
+    const old = currentLevel; currentLevel = nextLevel; nextLevel = old;
+    swaps--; bombMode = false; tone(520, 0.09, 'sine', 0.025, 780); updateHud(); saveRun();
+  }
+
+  function makeParticles(x, y, level, amount = 12) {
+    const emoji = worldEmoji(level);
+    for (let i = 0; i < amount && particles.length < CONFIG.maxParticles; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 55 + Math.random() * 190;
+      particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 35,
+        life: 0.42 + Math.random() * 0.34, maxLife: 0.76, size: 3 + Math.random() * 5,
+        emoji, rotation: Math.random() * Math.PI, spin: (Math.random() - .5) * 9 });
+    }
+  }
+
+  function bodyInertia(body) {
+    // Uniform solid sphere/disc approximation: I = 1/2 m r².
+    return Math.max(1, 0.5 * body.mass * body.radius * body.radius);
+  }
+
+  function buildCollisionPairs() {
+    // Spatial hash broadphase: only bodies in the same or adjacent cells are tested.
+    // Cell size uses the largest collider, so overlapping circles cannot be skipped.
+    const largest = bodies.reduce((max, body) => Math.max(max, body.radius), 24);
+    const cellSize = Math.max(48, largest * 2);
+    const grid = new Map();
+    const keyFor = (x, y) => `${Math.floor(x / cellSize)},${Math.floor(y / cellSize)}`;
+    for (const body of bodies) {
+      const key = keyFor(body.x, body.y);
+      let bucket = grid.get(key);
+      if (!bucket) grid.set(key, bucket = []);
+      bucket.push(body);
+    }
+    const pairs = [];
+    const seen = new Set();
+    for (const a of bodies) {
+      const cx = Math.floor(a.x / cellSize), cy = Math.floor(a.y / cellSize);
+      for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+        const bucket = grid.get(`${cx + ox},${cy + oy}`);
+        if (!bucket) continue;
+        for (const b of bucket) {
+          if (b.id <= a.id) continue;
+          const key = `${a.id}:${b.id}`;
+          if (!seen.has(key)) { seen.add(key); pairs.push([a, b]); }
+        }
+      }
+    }
+    return pairs;
+  }
+
+  function resolveCollisions(dt) {
+    const mergePairs = [];
+    const seenMerge = new Set();
+    for (let pass = 0; pass < CONFIG.collisionPasses; pass++) {
+      const pairs = buildCollisionPairs();
+      let corrected = false;
+      for (const [a, b] of pairs) {
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const minDistance = a.radius + b.radius;
+        const distanceSquared = dx * dx + dy * dy;
+        if (distanceSquared >= minDistance * minDistance) continue;
+        let distance = Math.sqrt(distanceSquared), nx, ny;
+        if (distance < 0.0001) {
+          const angle = ((a.id * 0.754877666) + (b.id * 0.569840291)) * Math.PI * 2;
+          nx = Math.cos(angle); ny = Math.sin(angle); distance = 0.0001;
+        } else { nx = dx / distance; ny = dy / distance; }
+
+        const overlap = minDistance - distance;
+        const invMassA = 1 / a.mass, invMassB = 1 / b.mass;
+        const invMassSum = invMassA + invMassB;
+        const correction = Math.max(overlap - 0.06, 0) * 0.78 / invMassSum;
+        if (correction > 0) {
+          a.x -= nx * correction * invMassA; a.y -= ny * correction * invMassA;
+          b.x += nx * correction * invMassB; b.y += ny * correction * invMassB;
+          corrected = true;
+        }
+
+        const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+        const normalVelocity = rvx * nx + rvy * ny;
+        let normalImpulse = 0;
+        if (normalVelocity < 0) {
+          const restitution = Math.abs(normalVelocity) < 35 ? 0 : CONFIG.restitution;
+          normalImpulse = -(1 + restitution) * normalVelocity / invMassSum;
+          const ix = normalImpulse * nx, iy = normalImpulse * ny;
+          a.vx -= ix * invMassA; a.vy -= iy * invMassA;
+          b.vx += ix * invMassB; b.vy += iy * invMassB;
+        }
+        const tx = -ny, ty = nx;
+        const inertiaA = bodyInertia(a), inertiaB = bodyInertia(b);
+        const tangentVelocity = (b.vx - a.vx) * tx + (b.vy - a.vy) * ty
+          - a.angularVelocity * a.radius - b.angularVelocity * b.radius;
+        const tangentDenominator = invMassSum + (a.radius*a.radius)/inertiaA + (b.radius*b.radius)/inertiaB;
+        if (normalImpulse > 0 && tangentDenominator > 0) {
+          let jt = -tangentVelocity / tangentDenominator;
+          const limit = CONFIG.contactFriction * normalImpulse;
+          jt = clamp(jt, -limit, limit);
+          const jx = jt * tx, jy = jt * ty;
+          a.vx -= jx * invMassA; a.vy -= jy * invMassA;
+          b.vx += jx * invMassB; b.vy += jy * invMassB;
+          a.angularVelocity -= jt * a.radius / inertiaA;
+          b.angularVelocity -= jt * b.radius / inertiaB;
+        }
+        if (a.level === b.level && overlap > 0.12) {
+          const key = a.id < b.id ? `${a.id}:${b.id}` : `${b.id}:${a.id}`;
+          if (!seenMerge.has(key)) { seenMerge.add(key); mergePairs.push([a.id,b.id]); }
+        }
+      }
+      if (!corrected) break;
+    }
+    for (const body of bodies) body.angularVelocity = clamp(body.angularVelocity, -CONFIG.maxAngularSpeed, CONFIG.maxAngularSpeed);
+    if (mergePairs.length) performMerges(mergePairs);
+  }
+
+  function solveWallFriction(body, contactSide, normalImpulse) {
+    if (normalImpulse <= 0) return;
+    const inertia = bodyInertia(body);
+    const invMass = 1 / body.mass;
+    // Left/right wall contact points have opposite spin directions.
+    const spinSign = contactSide === 'left' ? -1 : 1;
+    const slip = body.vy + spinSign * body.angularVelocity * body.radius;
+    const denominator = invMass + (body.radius * body.radius) / inertia;
+    let tangentImpulse = -slip / denominator;
+    const limit = CONFIG.contactFriction * normalImpulse;
+    tangentImpulse = clamp(tangentImpulse, -limit, limit);
+    body.vy += tangentImpulse * invMass;
+    body.angularVelocity += spinSign * tangentImpulse * body.radius / inertia;
+  }
+
+  function solveFloorFriction(body, normalImpulse) {
+    if (normalImpulse <= 0) return;
+    const inertia = bodyInertia(body);
+    const invMass = 1 / body.mass;
+    // At the bottom contact, clockwise spin moves the surface left.
+    const slip = body.vx - body.angularVelocity * body.radius;
+    const denominator = invMass + (body.radius * body.radius) / inertia;
+    let tangentImpulse = -slip / denominator;
+    const limit = CONFIG.contactFriction * normalImpulse;
+    tangentImpulse = clamp(tangentImpulse, -limit, limit);
+    body.vx += tangentImpulse * invMass;
+    body.angularVelocity -= tangentImpulse * body.radius / inertia;
+  }
+
+  function performMerges(pairs) {
+    const consumed = new Set();
+    const newBodies = [];
+    const bodyById = new Map(bodies.map(body => [body.id, body]));
+    let mergedCount = 0;
+    for (const [idA, idB] of pairs) {
+      if (consumed.has(idA) || consumed.has(idB)) continue;
+      const a = bodyById.get(idA), b = bodyById.get(idB);
+      if (!a || !b) continue;
+      if (a.level !== b.level) continue;
+      consumed.add(idA); consumed.add(idB);
+      const isJupiterPair = a.level === CELESTIAL_BODIES.length - 1;
+      const newLevel = isJupiterPair ? a.level : a.level + 1;
+      const totalMass = a.mass + b.mass;
+      const x = (a.x * a.mass + b.x * b.mass) / totalMass;
+      const y = (a.y * a.mass + b.y * b.mass) / totalMass;
+      if (!isJupiterPair) {
+        const newBodyItem = newBody(x, y, newLevel,
+          (a.vx * a.mass + b.vx * b.mass) / totalMass * 0.20,
+          Math.min(75, (a.vy + b.vy) * 0.13 - 24));
+        const spinMomentum = bodyInertia(a) * a.angularVelocity + bodyInertia(b) * b.angularVelocity;
+        newBodyItem.angularVelocity = clamp(spinMomentum / bodyInertia(newBodyItem), -CONFIG.maxAngularSpeed, CONFIG.maxAngularSpeed);
+        if (Math.abs(newBodyItem.angularVelocity) < 1.4) newBodyItem.angularVelocity = (Math.random() < .5 ? -1 : 1) * 1.4;
+        newBodyItem.prevX = newBodyItem.x; newBodyItem.prevY = newBodyItem.y; newBodyItem.prevAngle = newBodyItem.angle;
+        newBodies.push(newBodyItem);
+      }
+      makeParticles(x, y, newLevel, isJupiterPair ? 42 : 10 + newLevel);
+      const now = elapsed;
+      combo = now - lastMergeAt < 2.35 ? combo + 1 : 1;
+      lastMergeAt = now;
+      const base = isJupiterPair ? CELESTIAL_BODIES[newLevel].points * 2 : CELESTIAL_BODIES[newLevel].points;
+      score += base + Math.max(0, combo - 1) * 5;
+      mergedCount++;
+      stats.topLevel = Math.max(stats.topLevel, newLevel);
+      stats.bestCombo = Math.max(stats.bestCombo, combo);
+      playMergeSound(newLevel);
+      if (isJupiterPair) showCombo('JUPITER COLLAPSE!');
+      else if (combo >= 2) showCombo(`${combo}× COMBO!`);
+      else if (newLevel >= 6) showCombo(`${CELESTIAL_BODIES[newLevel].name.toUpperCase()}!`);
+    }
+    if (consumed.size) {
+      bodies = bodies.filter(body => !consumed.has(body.id));
+      bodies.push(...newBodies);
+      if (score > best) { best = score; saveBest(); }
+      stats.totalMerges += mergedCount; deferSaveRun(); updateStatsScreen();
+      updateHud();
+    }
+    if (mergedCount > 0) {
+      // Merging two Jupiters creates a celebratory cosmic burst.
+      if (vibrationOn && navigator.vibrate) { try { navigator.vibrate(mergedCount > 1 ? [12, 25, 18] : 12); } catch (_) {} }
+    }
+  }
+
+  function showCombo(message) {
+    comboToast.textContent = message;
+    comboToast.classList.add('show');
+    toastTimer = 0.9;
+  }
+
+  function useBomb(x, y) {
+    if (state !== 'playing' || bombs <= 0) return false;
+    let target = null, nearest = Infinity;
+    for (const body of bodies) {
+      const distance = Math.hypot(body.x - x, body.y - y);
+      if (distance < body.radius + 34 && distance < nearest) { nearest = distance; target = body; }
+    }
+    if (!target) { bombMode = false; updateHud(); return false; }
+    const blastRadius = Math.max(62, target.radius * 2.05);
+    const removed = [];
+    for (const body of bodies) {
+      if (Math.hypot(body.x - target.x, body.y - target.y) <= blastRadius + body.radius * 0.18) removed.push(body.id);
+    }
+    if (!removed.length) removed.push(target.id);
+    const removedSet = new Set(removed);
+    for (const body of bodies) if (removedSet.has(body.id)) makeParticles(body.x, body.y, body.level, 5);
+    bodies = bodies.filter(body => !removedSet.has(body.id));
+    bombs--; bombMode = false; playBombSound(); showCombo('GRAVITY PULSE!'); updateHud(); saveRun();
+    return true;
+  }
+
+  function updatePhysics(dt) {
+    if (gameMode === 'time') {
+      modeTimer = Math.max(0, modeTimer - dt);
+      modeHudClock += dt;
+      if (modeHudClock >= .25) { modeHudClock = 0; updateHud(); }
+      if (modeTimer <= 0) { endGame(); return; }
+    }
+
+    for (const body of bodies) {
+      body.age += dt;
+      body.prevX = body.x; body.prevY = body.y; body.prevAngle = body.angle;
+      body.angle += body.angularVelocity * dt;
+      body.angularVelocity *= Math.exp(-CONFIG.angularAirDrag * dt);
+      body.vy += CONFIG.gravity * dt;
+      body.vx *= Math.pow(CONFIG.airDrag, dt * 60);
+      body.vy *= Math.pow(CONFIG.airDrag, dt * 60);
+      body.x += body.vx * dt;
+      body.y += body.vy * dt;
+
+      const left = body.radius + 7;
+      const right = width - body.radius - 7;
+      const floor = height - body.radius - 8;
+
+      if (body.x < left) {
+        body.x = left;
+        if (body.vx < 0) {
+          const impact = -body.vx;
+          body.vx = impact * CONFIG.wallBounce;
+          solveWallFriction(body, 'left', body.mass * impact * (1 + CONFIG.wallBounce));
+        }
+      } else if (body.x > right) {
+        body.x = right;
+        if (body.vx > 0) {
+          const impact = body.vx;
+          body.vx = -impact * CONFIG.wallBounce;
+          solveWallFriction(body, 'right', body.mass * impact * (1 + CONFIG.wallBounce));
+        }
+      }
+
+      if (body.y > floor) {
+        body.y = floor;
+        const impact = Math.max(0, body.vy);
+        let normalImpulse = 0;
+        if (impact > 0) {
+          const bounce = impact > 42 ? CONFIG.restitution : 0;
+          normalImpulse = body.mass * impact * (1 + bounce);
+          body.vy = -impact * bounce;
+        }
+        // Even a resting body receives support impulse from gravity; this lets
+        // floor friction settle it into a natural rolling condition.
+        normalImpulse = Math.max(normalImpulse, body.mass * CONFIG.gravity * dt);
+        solveFloorFriction(body, normalImpulse);
+        if (Math.abs(body.vy) < 12) body.vy = 0;
+      }
+      body.angularVelocity = clamp(body.angularVelocity, -CONFIG.maxAngularSpeed, CONFIG.maxAngularSpeed);
+    }
+
+    resolveCollisions(dt);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i]; p.life -= dt; p.vy += 430 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.985; p.rotation += p.spin * dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    dropCooldown = Math.max(0, dropCooldown - dt);
+    autosaveClock += dt;
+    if (autosaveClock >= 1.25) {
+      autosaveClock = 0;
+      if (persistenceDirty) { saveStats(); saveRun(); persistenceDirty = false; }
+      else saveRun();
+    }
+
+    if (gameMode !== 'zen') {
+      const dangerLine = 132;
+      let threatening = false;
+      for (const body of bodies) {
+        if (body.age > 0.85 && body.y - body.radius < dangerLine && Math.hypot(body.vx, body.vy) < 55) { threatening = true; break; }
+      }
+      dangerTime = threatening ? dangerTime + dt : Math.max(0, dangerTime - dt * 1.7);
+      if (dangerTime > CONFIG.dangerGrace) endGame();
+    }
+
+    if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) comboToast.classList.remove('show'); }
+  }
+
+  function drawBackground() {
+    const g = ctx.createLinearGradient(0, 0, 0, height);
+    g.addColorStop(0, '#111d43'); g.addColorStop(.5, '#0b1534'); g.addColorStop(1, '#060b20');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, width, height);
+    // Deterministic starfield: no per-frame random allocations or network assets.
+    for (let i = 0; i < 74; i++) {
+      const x = ((i * 97.31) % width), y = ((i * 53.77) % height);
+      const r = .45 + (i % 4) * .22;
+      ctx.globalAlpha = .25 + ((i * 7) % 10) / 18;
+      ctx.fillStyle = i % 7 === 0 ? '#8ceaff' : '#ffffff';
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    const nebula = ctx.createRadialGradient(width * .48, height * .34, 8, width * .48, height * .34, width * .72);
+    nebula.addColorStop(0, 'rgba(65,97,188,.23)'); nebula.addColorStop(1, 'rgba(20,37,92,0)');
+    ctx.fillStyle = nebula; ctx.fillRect(0, 0, width, height);
+    // Transparent orbital chamber walls and base.
+    ctx.save();
+    const rail = ctx.createLinearGradient(0, 0, width, 0);
+    rail.addColorStop(0, 'rgba(130,188,255,.20)'); rail.addColorStop(.5, 'rgba(210,232,255,.52)'); rail.addColorStop(1, 'rgba(130,188,255,.20)');
+    ctx.fillStyle = rail; ctx.fillRect(4, 0, 3, height); ctx.fillRect(width - 7, 0, 3, height);
+    ctx.fillStyle = 'rgba(132,190,255,.28)'; ctx.fillRect(5, height - 7, width - 10, 3);
+    ctx.strokeStyle = 'rgba(172,207,255,.22)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(10, height); ctx.moveTo(width - 10, 0); ctx.lineTo(width - 10, height); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawHappyFace(p, r) {
+    // Friendly readable face on every planet; the face rotates with the spherical surface.
+    p.save();
+    p.fillStyle = 'rgba(28,35,68,.92)';
+    const eyeY = -r * .04, eyeX = r * .25, eyeW = Math.max(2, r * .075), eyeH = Math.max(3, r * .13);
+    for (const ex of [-eyeX, eyeX]) {
+      p.beginPath(); p.ellipse(ex, eyeY, eyeW, eyeH, 0, 0, Math.PI * 2); p.fill();
+      p.fillStyle = '#fff';
+      p.beginPath(); p.arc(ex - eyeW*.25, eyeY - eyeH*.42, Math.max(1, eyeW*.32), 0, Math.PI*2); p.fill();
+      p.fillStyle = 'rgba(28,35,68,.92)';
+    }
+    p.fillStyle = 'rgba(255,120,150,.56)';
+    p.beginPath(); p.ellipse(-r*.48,r*.19,r*.13,r*.065,0,0,Math.PI*2); p.fill();
+    p.beginPath(); p.ellipse(r*.48,r*.19,r*.13,r*.065,0,0,Math.PI*2); p.fill();
+    p.strokeStyle = '#512a47'; p.lineWidth = Math.max(1.5, r*.065); p.lineCap = 'round';
+    p.beginPath(); p.moveTo(-r*.19,r*.22); p.quadraticCurveTo(0,r*.49,r*.19,r*.22); p.stroke();
+    p.restore();
+  }
+
+  function drawCelestialBody(body, targetContext = ctx, interpolation = 1) {
+    const p = targetContext, alpha = clamp(interpolation,0,1);
+    const x = Number.isFinite(body.prevX) ? body.prevX+(body.x-body.prevX)*alpha : body.x;
+    const y = Number.isFinite(body.prevY) ? body.prevY+(body.y-body.prevY)*alpha : body.y;
+    const r = body.radius, item = CELESTIAL_BODIES[clamp(body.level,0,CELESTIAL_BODIES.length-1)];
+    const angle = Number.isFinite(body.angle) ? (Number.isFinite(body.prevAngle) ? body.prevAngle+(body.angle-body.prevAngle)*alpha : body.angle) : 0;
+    p.save(); p.translate(x,y); p.rotate(angle);
+
+    // Saturn and Uranus ring systems sit behind the spherical planet.
+    if (item.name === 'Saturn' || item.name === 'Uranus') {
+      p.save(); p.rotate(item.name === 'Saturn' ? -.18 : .22);
+      p.beginPath(); p.ellipse(0,0,r*1.48,r*.35,0,0,Math.PI*2);
+      p.strokeStyle = item.name === 'Saturn' ? 'rgba(247,221,166,.92)' : 'rgba(150,225,239,.72)';
+      p.lineWidth = Math.max(3,r*.20); p.stroke(); p.restore();
+    }
+
+    p.shadowColor='rgba(0,0,0,.48)'; p.shadowBlur=Math.max(3,r*.2); p.shadowOffsetY=r*.1;
+    p.beginPath(); p.arc(0,0,r*.94,0,Math.PI*2);
+    const grad=p.createRadialGradient(-r*.36,-r*.4,r*.03,0,0,r*1.18);
+    grad.addColorStop(0,item.colors[0]); grad.addColorStop(.68,item.colors[1]); grad.addColorStop(1,item.colors[2]);
+    p.fillStyle=grad; p.fill(); p.shadowColor='transparent'; p.shadowBlur=0; p.shadowOffsetY=0;
+    p.lineWidth=Math.max(1.2,r*.045); p.strokeStyle='rgba(8,15,40,.78)'; p.stroke();
+    p.save(); p.beginPath(); p.arc(0,0,r*.91,0,Math.PI*2); p.clip();
+
+    const band = (color, y, width, tilt=0) => {
+      p.save(); p.rotate(tilt); p.strokeStyle=color; p.lineWidth=width;
+      p.beginPath(); p.ellipse(0,y,r*.92,width*.55,0,0,Math.PI*2); p.stroke(); p.restore();
+    };
+    if (item.name === 'Pluto') {
+      p.fillStyle='rgba(255,239,211,.78)'; p.beginPath(); p.ellipse(-r*.22,-r*.22,r*.33,r*.2,-.25,0,Math.PI*2); p.fill();
+      for (const [cx,cy,cr] of [[.35,.28,.11],[-.42,.32,.08],[.2,-.45,.07]]) {
+        p.fillStyle='rgba(86,66,69,.25)'; p.beginPath(); p.arc(cx*r,cy*r,cr*r,0,Math.PI*2); p.fill();
+      }
+    }
+    if (item.name === 'Mercury') {
+      for (const [cx,cy,cr] of [[-.4,-.3,.14],[.35,-.35,.1],[.38,.28,.18],[-.22,.42,.11],[.02,-.02,.08]]) {
+        p.fillStyle='rgba(45,49,61,.32)'; p.beginPath(); p.arc(cx*r,cy*r,cr*r,0,Math.PI*2); p.fill();
+        p.strokeStyle='rgba(255,255,255,.26)'; p.lineWidth=Math.max(1,r*.025); p.stroke();
+      }
+    }
+    if (item.name === 'Mars') {
+      band('rgba(255,219,190,.7)',-r*.73,r*.16);
+      p.fillStyle='rgba(103,40,36,.42)'; p.beginPath(); p.ellipse(-r*.18,r*.27,r*.45,r*.17,-.4,0,Math.PI*2); p.fill();
+    }
+    if (item.name === 'Venus') {
+      for(let i=-2;i<=2;i++) band('rgba(255,241,194,.45)',i*r*.27,r*.12,.12);
+    }
+    if (item.name === 'Earth') {
+      p.fillStyle='#48b96b'; p.beginPath(); p.moveTo(-r*.7,-r*.2); p.lineTo(-r*.35,-r*.55); p.lineTo(-r*.08,-r*.35); p.lineTo(-r*.22,-r*.03); p.lineTo(-r*.5,r*.12); p.lineTo(-r*.58,r*.42); p.closePath(); p.fill();
+      p.beginPath(); p.moveTo(r*.18,-r*.68); p.lineTo(r*.58,-r*.43); p.lineTo(r*.43,-r*.12); p.lineTo(r*.7,r*.12); p.lineTo(r*.38,r*.52); p.lineTo(r*.13,r*.25); p.lineTo(r*.2,-r*.12); p.closePath(); p.fill();
+      band('rgba(255,255,255,.66)',-r*.28,r*.09,-.35); band('rgba(255,255,255,.55)',r*.42,r*.07,.3);
+    }
+    if (item.name === 'Neptune') {
+      for(let i=-2;i<=2;i++) band('rgba(174,224,255,.46)',i*r*.28,r*.1,.04);
+      p.fillStyle='rgba(25,58,145,.55)'; p.beginPath(); p.ellipse(r*.36,r*.22,r*.19,r*.11,-.2,0,Math.PI*2); p.fill();
+    }
+    if (item.name === 'Uranus') {
+      for(let i=-2;i<=2;i++) band('rgba(228,255,255,.48)',i*r*.27,r*.1);
+    }
+    if (item.name === 'Saturn') {
+      for(let i=-2;i<=2;i++) band('rgba(255,246,213,.5)',i*r*.26,r*.12);
+    }
+    if (item.name === 'Jupiter') {
+      band('rgba(135,77,55,.52)',-r*.52,r*.15); band('rgba(255,242,213,.58)',-r*.2,r*.13);
+      band('rgba(153,89,65,.48)',r*.12,r*.16); band('rgba(255,240,210,.5)',r*.48,r*.12);
+      p.fillStyle='#c66b51'; p.beginPath(); p.ellipse(r*.34,r*.22,r*.22,r*.13,-.16,0,Math.PI*2); p.fill();
+    }
+    p.restore();
+
+    // Soft specular highlight and shaded limb preserve a glossy spherical look.
+    p.beginPath(); p.ellipse(-r*.3,-r*.42,r*.23,r*.09,-.65,0,Math.PI*2);
+    p.fillStyle='rgba(255,255,255,.38)'; p.fill();
+    const shade=p.createRadialGradient(r*.5,r*.05,r*.06,r*.28,r*.08,r*1.05);
+    shade.addColorStop(0,'rgba(0,0,0,0)'); shade.addColorStop(.62,'rgba(0,0,0,.06)'); shade.addColorStop(1,'rgba(0,0,0,.55)');
+    p.fillStyle=shade; p.beginPath(); p.arc(0,0,r*.94,0,Math.PI*2); p.fill();
+
+    drawHappyFace(p,r);
+    p.restore();
+  }
+
+  function drawWorldNameLabel(body, targetContext=ctx, interpolation=1) {
+    const p=targetContext, alpha=clamp(interpolation,0,1);
+    const x=Number.isFinite(body.prevX)?body.prevX+(body.x-body.prevX)*alpha:body.x;
+    const y=Number.isFinite(body.prevY)?body.prevY+(body.y-body.prevY)*alpha:body.y;
+    const item=CELESTIAL_BODIES[clamp(body.level,0,CELESTIAL_BODIES.length-1)];
+    const labelY=Math.max(13,y-body.radius-11);
+    p.save(); p.font='800 10px system-ui,sans-serif'; p.textAlign='center'; p.textBaseline='middle';
+    const labelWidth=Math.max(44,p.measureText(item.name).width+14);
+    p.fillStyle='rgba(5,14,38,.82)'; p.strokeStyle='rgba(191,220,255,.9)'; p.lineWidth=1;
+    const safeX=clamp(x, labelWidth/2+4, width-labelWidth/2-4);
+    p.beginPath(); p.roundRect(safeX-labelWidth/2,labelY-8,labelWidth,16,8); p.fill(); p.stroke();
+    p.fillStyle='#fff'; p.fillText(item.name,safeX,labelY+.5);
+    p.restore();
+  }
+
+  function paintPreviewBody(host, level, radius) {
+    if (!host) return;
+    const iconCanvas = host.querySelector('.next-world-canvas');
+    if (!iconCanvas) return;
+    const iconContext = iconCanvas.getContext('2d');
+    iconContext.clearRect(0, 0, iconCanvas.width, iconCanvas.height);
+    drawCelestialBody({ x: 32, y: 34, radius, level: Number(level), angle: -.05 }, iconContext);
+    host.setAttribute('aria-label', `Next world: ${CELESTIAL_BODIES[level].name}`);
+  }
+
+  function buildEvolutionTrack() {
+    const track = $('evolutionTrack');
+    track.innerHTML = '';
+    CELESTIAL_BODIES.forEach((world, level) => {
+      const node = document.createElement('span'); node.className = 'evolution-world';
+      node.dataset.level = String(level); node.title = `${world.name} · ${world.diameterKm.toLocaleString('en-US')} km`; node.setAttribute('aria-label', `${world.name}, diameter about ${world.diameterKm} kilometres`);
+      const icon = document.createElement('canvas'); icon.className = 'evolution-canvas'; icon.width = 64; icon.height = 64; icon.setAttribute('aria-hidden','true');
+      node.appendChild(icon); track.appendChild(node);
+      if (level < CELESTIAL_BODIES.length - 1) { const arrow = document.createElement('span'); arrow.className='evolution-arrow'; arrow.textContent='›'; arrow.setAttribute('aria-hidden','true'); track.appendChild(arrow); }
+    });
+  }
+  function drawEvolutionIcons() {
+    document.querySelectorAll('.evolution-world[data-level]').forEach(node => {
+      const iconCanvas = node.querySelector('.evolution-canvas'); if (!iconCanvas) return;
+      const iconContext = iconCanvas.getContext('2d'); iconContext.clearRect(0, 0, iconCanvas.width, iconCanvas.height);
+      const level = Number(node.dataset.level); const radius = 5 + level * 1.25;
+      drawCelestialBody({ x: 32, y: 34, radius, level, angle: -.06 }, iconContext);
+    });
+  }
+
+  function drawAim() {
+    if (state !== 'playing' || bombMode) return;
+    const radius = worldRadius(currentLevel);
+    const x = clamp(pointerX, radius + 9, width - radius - 9);
+    const top = 23;
+    ctx.save();
+    ctx.setLineDash([3, 7]); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(190,255,220,.48)';
+    ctx.beginPath(); ctx.moveTo(x, top + 22); ctx.lineTo(x, Math.min(height - 110, 180)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = .68;
+    drawCelestialBody({ x, y: 58 + radius * .18, radius, level: currentLevel });
+    ctx.restore();
+  }
+
+  function drawDangerLine() {
+    if (gameMode === 'zen') return;
+    const dangerLine = 132;
+    ctx.save();
+    ctx.setLineDash([5, 6]); ctx.lineWidth = 1.2; ctx.strokeStyle = dangerTime > .25 ? 'rgba(255,65,105,.95)' : 'rgba(255,77,125,.78)';
+    ctx.beginPath(); ctx.moveTo(11, dangerLine); ctx.lineTo(width - 11, dangerLine); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = '900 8px system-ui,sans-serif'; ctx.fillStyle = dangerTime > .25 ? 'rgba(255,45,91,.98)' : 'rgba(191,92,151,.9)';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText('DANGER LINE', 15, dangerLine - 4);
+    if (dangerTime > .1) {
+      ctx.textAlign = 'right';
+      ctx.fillText(`CLEAR TOP · ${(Math.max(0, CONFIG.dangerGrace - dangerTime)).toFixed(1)}s`, width - 15, dangerLine - 4);
+    }
+    if (dangerTime > .15) {
+      ctx.fillStyle = `rgba(255,74,112,${.10 + .08 * Math.sin(elapsed * 12)})`;
+      ctx.fillRect(0, 0, width, dangerLine);
+    }
+    ctx.restore();
+  }
+
+  function drawParticles() {
+    for (const p of particles) {
+      ctx.save(); ctx.globalAlpha = clamp(p.life / p.maxLife, 0, 1);
+      ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
+      ctx.font = `${Math.max(8, p.size * 2.3)}px "Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.emoji, 0, 0);
+      ctx.restore();
+    }
+  }
+
+  function drawBombAim() {
+    if (!bombMode || state !== 'playing') return;
+    ctx.save(); ctx.fillStyle = 'rgba(255,104,81,.09)'; ctx.strokeStyle = 'rgba(255,135,104,.85)'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.arc(pointerX, clamp(pointerY, 80, height - 35), 66, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+  }
+
+  let pointerY = height * .45;
+  function render() {
+    drawBackground(); drawDangerLine(); drawAim();
+    // Draw smaller worlds first so the closest world is visually on top.
+    const sorted = bodies.slice().sort((a, b) => a.radius - b.radius);
+    const renderAlpha = accumulator / CONFIG.fixedStep;
+    for (const body of sorted) {
+      drawCelestialBody(body, ctx, renderAlpha);
+      if (body.age < 2.8 || Math.hypot(body.vx,body.vy) > 45) drawWorldNameLabel(body,ctx,renderAlpha);
+    }
+    drawParticles(); drawBombAim();
+    if (state === 'playing' && bodies.length >= CONFIG.maxBodies - 4) {
+      ctx.save(); ctx.fillStyle = 'rgba(255,215,122,.88)'; ctx.font = '900 10px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('ORBIT CHAMBER FULL — MERGE WORLDS!', width / 2, height - 24); ctx.restore();
+    }
+  }
+
+  function frame(timestamp) {
+    if (!lastFrame) lastFrame = timestamp;
+    let frameTime = (timestamp - lastFrame) / 1000;
+    lastFrame = timestamp;
+    if (!Number.isFinite(frameTime) || frameTime < 0) frameTime = 0;
+    frameTime = Math.min(frameTime, CONFIG.maxFrame);
+    if (state === 'playing') {
+      accumulator += frameTime;
+      let steps = 0;
+      while (accumulator >= CONFIG.fixedStep && steps < CONFIG.maxSubSteps) {
+        elapsed += CONFIG.fixedStep;
+        updatePhysics(CONFIG.fixedStep);
+        accumulator -= CONFIG.fixedStep; steps++;
+      }
+      if (steps >= CONFIG.maxSubSteps) accumulator = Math.min(accumulator, CONFIG.fixedStep); // Bound catch-up work on slow devices.
+      lastFrameStats = { steps, bodies: bodies.length };
+    } else {
+      // Keep particles moving gently on overlays without advancing the puzzle.
+      if (particles.length) {
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i]; p.life -= Math.min(frameTime, .033); p.x += p.vx * frameTime; p.y += p.vy * frameTime;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+      }
+    }
+    render();
+    window.requestAnimationFrame(frame);
+  }
+
+  function pointerPosition(event) {
+    const rect = canvas.getBoundingClientRect();
+    return { x: clamp(event.clientX - rect.left, 8, width - 8), y: clamp(event.clientY - rect.top, 8, height - 8) };
+  }
+  canvas.addEventListener('pointerdown', (event) => {
+    if (state !== 'playing') return;
+    event.preventDefault();
+    const point = pointerPosition(event); pointerX = point.x; pointerY = point.y;
+    pointerDown = true;
+    try { canvas.setPointerCapture(event.pointerId); } catch (_) {}
+  }, { passive: false });
+  canvas.addEventListener('pointermove', (event) => {
+    const point = pointerPosition(event); pointerX = point.x; pointerY = point.y;
+    if (pointerDown) event.preventDefault();
+  }, { passive: false });
+  function finishPointer(event) {
+    if (!pointerDown) return;
+    const point = pointerPosition(event); pointerX = point.x; pointerY = point.y; pointerDown = false;
+    if (state !== 'playing') return;
+    if (bombMode) useBomb(point.x, point.y); else dropCelestialBody();
+  }
+  canvas.addEventListener('pointerup', finishPointer, { passive: false });
+  canvas.addEventListener('pointercancel', () => { pointerDown = false; }, { passive: true });
+  canvas.addEventListener('contextmenu', event => event.preventDefault());
+
+  $('playBtn').addEventListener('click', () => startGame('classic'));
+  $('dailyModeBtn').addEventListener('click', () => startGame('daily'));
+  $('zenModeBtn').addEventListener('click', () => startGame('zen'));
+  $('timeModeBtn').addEventListener('click', () => startGame('time'));
+  $('precisionModeBtn').addEventListener('click', () => startGame('precision'));
+  $('continueBtn').addEventListener('click', continueGame);
+  $('statsBtn').addEventListener('click', () => { updateStatsScreen(); showOverlay('stats'); });
+  $('statsBackBtn').addEventListener('click', () => { showOverlay('home'); updateContinueButton(); });
+  $('howBtn').addEventListener('click', () => showOverlay('how'));
+  $('howPlayBtn').addEventListener('click', () => startGame('classic'));
+  $('howBackBtn').addEventListener('click', () => showOverlay('home'));
+  $('pauseBtn').addEventListener('click', () => { if (state === 'playing') pauseGame(); else if (state === 'paused') resumeGame(); });
+  $('resumeBtn').addEventListener('click', resumeGame);
+  $('restartBtn').addEventListener('click', startGame);
+  $('pauseHomeBtn').addEventListener('click', goHome);
+  $('againBtn').addEventListener('click', () => startGame(gameMode));
+  $('reviveBtn').addEventListener('click', reviveGame);
+  $('overHomeBtn').addEventListener('click', goHome);
+  $('bombBtn').addEventListener('click', () => {
+    if (state !== 'playing' || bombs <= 0) return;
+    bombMode = !bombMode; pointerDown = false; updateHud();
+    if (bombMode) showCombo('SELECT A WORLD');
+  });
+  $('swapBtn').addEventListener('click', swapCelestialBody);
+  $('undoBtn').addEventListener('click', undoLastDrop);
+  function setSoundEnabled(enabled) {
+    soundOn = !!enabled;
+    try { localStorage.setItem('solarMergeSound', String(soundOn)); } catch (_) {}
+    updatePreferenceButtons();
+    if (soundOn) tone(520, .09, 'sine', .025, 720);
+  }
+  $('soundBtn').addEventListener('click', () => setSoundEnabled(!soundOn));
+  $('soundSettingBtn').addEventListener('click', () => setSoundEnabled(!soundOn));
+  $('vibrationBtn').addEventListener('click', () => {
+    vibrationOn = !vibrationOn;
+    try { localStorage.setItem('solarMergeVibration', String(vibrationOn)); } catch (_) {}
+    updatePreferenceButtons();
+  });
+  $('fullBtn').addEventListener('click', async () => {
+    const target = $('app');
+    try {
+      if (!document.fullscreenElement && target.requestFullscreen) await target.requestFullscreen();
+      else if (document.exitFullscreen) await document.exitFullscreen();
+    } catch (_) { /* Fullscreen is optional and may be blocked by the browser. */ }
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && state === 'playing') { pauseGame(); return; }
+    if (state !== 'playing') return;
+    if (event.key === 'ArrowLeft') pointerX = clamp(pointerX - 18, 25, width - 25);
+    else if (event.key === 'ArrowRight') pointerX = clamp(pointerX + 18, 25, width - 25);
+    else if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); dropCelestialBody(); }
+    else if (event.key.toLowerCase() === 's') swapCelestialBody();
+    else if (event.key.toLowerCase() === 'z') undoLastDrop();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state === 'playing') pauseGame();
+  });
+  window.addEventListener('beforeunload', () => { if (state === 'playing' || state === 'paused') { if (persistenceDirty) saveStats(); saveRun(); persistenceDirty = false; } });
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(resizeCanvas, 80);
+  }, { passive: true });
+  window.addEventListener('orientationchange', () => window.setTimeout(resizeCanvas, 160), { passive: true });
+
+  // Initial display and animation loop.
+  buildEvolutionTrack();
+  drawEvolutionIcons();
+  soundOn = readPreference('solarMergeSound', true);
+  updatePreferenceButtons();
+  bestEl.textContent = formatNumber(best);
+  updateStatsScreen();
+  updateContinueButton();
+  resetGame();
+  resizeCanvas();
+  updateHud();
+  window.requestAnimationFrame(frame);
+
+  // A tiny read-only hook supports automated smoke tests; it exposes no game controls.
+  Object.defineProperty(window, '__SOLAR_MERGE_STATUS__', {
+    configurable: false, enumerable: false,
+    get: () => ({ state, score, best, worlds: bodies.length, width, height, hud: scoreEl.textContent, bombs, swaps, currentLevel, nextLevel, afterNextLevel, combo, gameMode, dropCount, modeTimer, undoUsed, hasUndo: !!undoSnapshot, reviveUsed, completedThisRun, worldLevels: CELESTIAL_BODIES.map(world => ({ name: world.name, type: world.kind, diameterKm: world.diameterKm, radius: world.radius })), bodyKinematics: bodies.slice(0,12).map(body => ({id:body.id,level:body.level,x:body.x,y:body.y,vx:body.vx,vy:body.vy,angle:body.angle,angularVelocity:body.angularVelocity,radius:body.radius,rollingSlip:body.vx-body.angularVelocity*body.radius})), physics: { fixedStep: CONFIG.fixedStep, gravity: CONFIG.gravity, restitution: CONFIG.restitution, contactFriction: CONFIG.contactFriction, collisionPasses: CONFIG.collisionPasses, maxAngularSpeed: CONFIG.maxAngularSpeed, maxBodies: CONFIG.maxBodies }, lastFrameStats, stats: { ...stats } })
+  });
+  if (new URLSearchParams(location.search).has('test')) {
+    window.__SOLAR_MERGE_TEST__ = {
+      start: (mode='classic') => startGame(mode),
+      setBodies: (count, level=0) => {
+        bodies = [];
+        const cols = Math.max(1,Math.floor(width/52));
+        for(let i=0;i<count;i++) {
+          const col=i%cols,row=Math.floor(i/cols), radius=worldRadius(level);
+          const b=newBody(28+col*(width-56)/Math.max(1,cols-1), height-30-row*(radius*1.8), level);
+          b.age=3; b.angularVelocity=1.5; bodies.push(b);
+        }
+        return bodies.length;
+      },
+      setPair: (level=0) => {
+        bodies=[]; const r=worldRadius(level), x=width*.5, y=height*.55;
+        const a=newBody(x-r*.65,y,level,18,0), b=newBody(x+r*.65,y,level,-18,0);
+        a.age=3; b.age=3; bodies.push(a,b); return true;
+      },
+      drop: () => dropCelestialBody(),
+      tick: (n=60) => { for(let i=0;i<n;i++) updatePhysics(CONFIG.fixedStep); },
+      forceEnd: () => endGame()
+    };
+  }
+})();
+</script>
+</body>
+</html>
