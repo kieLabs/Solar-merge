@@ -248,15 +248,20 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   ];
 
   const CONFIG = {
-    gravity: 1500,
-    restitution: 0.22,
-    airDrag: 0.997,
-    wallBounce: 0.16,
-    collisionPasses: 4,
+    // A fixed 120 Hz simulation keeps contacts stable on 60/90/120 Hz screens.
+    gravity: 1480,
+    restitution: 0.13,
+    airDrag: 0.9992,
+    wallBounce: 0.12,
+    contactFriction: 0.78,
+    angularAirDrag: 0.035,
+    maxAngularSpeed: 18,
+    collisionPasses: 8,
     maxBodies: 62,
     maxParticles: 100,
-    fixedStep: 1 / 60,
-    maxFrame: 0.05,
+    fixedStep: 1 / 120,
+    maxSubSteps: 10,
+    maxFrame: 0.075,
     dangerGrace: 2.5
   };
 
@@ -369,7 +374,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
       version: 3, score, best, bombs, swaps, currentLevel, nextLevel, afterNextLevel,
       gameMode, dropCount, modeTimer, undoUsed, undoSnapshot, reviveUsed, completedThisRun,
       dailyKey, dailyCursor, elapsed, dangerTime, combo, lastMergeAt, idCounter,
-      bodies: bodies.map(body => ({ id: body.id, x: body.x, y: body.y, vx: body.vx, vy: body.vy, level: body.level, age: body.age, angle: body.angle || 0, angularVelocity: body.angularVelocity || 0, squashX: body.squashX || 1, squashY: body.squashY || 1 }))
+      bodies: bodies.map(body => ({ id: body.id, x: body.x, y: body.y, vx: body.vx, vy: body.vy, level: body.level, age: body.age, angle: body.angle || 0, angularVelocity: body.angularVelocity || 0 }))
     };
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot)); } catch (_) { /* storage can be unavailable */ }
     updateContinueButton();
@@ -408,8 +413,10 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
         y: clamp(validNumber(item.y, height / 2), radius + 5, height - radius - 8),
         vx: clamp(validNumber(item.vx), -900, 900), vy: clamp(validNumber(item.vy), -900, 900),
         level, radius, mass: radius * radius, age: Math.max(0, validNumber(item.age)),
-        angle: validNumber(item.angle), angularVelocity: clamp(validNumber(item.angularVelocity), -12, 12),
-        squashX: clamp(validNumber(item.squashX, 1), .82, 1.2), squashY: clamp(validNumber(item.squashY, 1), .82, 1.2)
+        angle: validNumber(item.angle), prevAngle: validNumber(item.angle),
+        prevX: clamp(validNumber(item.x, width / 2), radius + 7, width - radius - 7),
+        prevY: clamp(validNumber(item.y, height / 2), radius + 5, height - radius - 8),
+        angularVelocity: clamp(validNumber(item.angularVelocity), -CONFIG.maxAngularSpeed, CONFIG.maxAngularSpeed)
       };
     });
     idCounter = Math.max(Math.floor(validNumber(saved.idCounter, 1)), ...bodies.map(body => body.id + 1), 1);
@@ -506,8 +513,13 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
 
   function newBody(x, y, level, vx = 0, vy = 0) {
     const radius = worldRadius(level);
-    return { id: idCounter++, x, y, vx, vy, radius, level, mass: radius * radius, age: 0,
-      angle: (randomUnit() - .5) * .12, angularVelocity: (randomUnit() - .5) * .7, squashX: 1, squashY: 1, sleeping: false };
+    const mass = Math.max(1, radius * radius);
+    const angle = (randomUnit() - .5) * .22;
+    return { id: idCounter++, x, y, prevX: x, prevY: y, vx, vy, radius, level, mass, age: 0,
+      angle, prevAngle: angle,
+      // A small initial spin makes the surface markings visibly rotate in flight.
+      angularVelocity: (randomUnit() < .5 ? -1 : 1) * (0.8 + randomUnit() * 0.9),
+      sleeping: false };
   }
   function weightedLevel(unlock, random = Math.random) {
     const weights = [];
@@ -541,6 +553,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   }
   function resetGame() {
     bodies = []; particles = []; score = 0; bombs = 2; swaps = 3; combo = 0;
+    accumulator = 0; lastFrame = 0;
     lastMergeAt = -10; elapsed = 0; dangerTime = 0; dropCooldown = 0; dropCount = 0; modeTimer = 120;
     bombMode = false; pointerDown = false; idCounter = 1; lastDropAt = -10; undoSnapshot = null; undoUsed = false; reviveUsed = false; completedThisRun = false;
     if (gameMode === 'daily') buildDailyDeck(new Date().toISOString().slice(0, 10).replace(/-/g, ''));
@@ -656,6 +669,11 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     }
   }
 
+  function bodyInertia(body) {
+    // Uniform solid sphere/disc approximation: I = 1/2 m r².
+    return Math.max(1, 0.5 * body.mass * body.radius * body.radius);
+  }
+
   function resolveCollisions(dt) {
     const mergePairs = [];
     const seenMerge = new Set();
@@ -668,52 +686,99 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
           const minDistance = a.radius + b.radius;
           const distanceSquared = dx * dx + dy * dy;
           if (distanceSquared >= minDistance * minDistance) continue;
+
           let distance = Math.sqrt(distanceSquared);
           let nx, ny;
-          if (distance < 0.001) { const angle = (a.id * 0.71 + b.id) % (Math.PI * 2); nx = Math.cos(angle); ny = Math.sin(angle); distance = 0.001; }
-          else { nx = dx / distance; ny = dy / distance; }
+          if (distance < 0.0001) {
+            const angle = ((a.id * 0.754877666) + (b.id * 0.569840291)) * Math.PI * 2;
+            nx = Math.cos(angle); ny = Math.sin(angle); distance = 0.0001;
+          } else {
+            nx = dx / distance; ny = dy / distance;
+          }
+
           const overlap = minDistance - distance;
-          const totalMass = a.mass + b.mass;
-          const correction = Math.max(0, overlap - 0.05) * 0.82;
-          a.x -= nx * correction * (b.mass / totalMass);
-          a.y -= ny * correction * (b.mass / totalMass);
-          b.x += nx * correction * (a.mass / totalMass);
-          b.y += ny * correction * (a.mass / totalMass);
+          const invMassA = 1 / a.mass, invMassB = 1 / b.mass;
+          const invMassSum = invMassA + invMassB;
 
-          const relativeVelocity = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+          // Split positional correction prevents sinking without injecting velocity.
+          const correction = Math.max(overlap - 0.08, 0) * 0.82 / invMassSum;
+          a.x -= nx * correction * invMassA;
+          a.y -= ny * correction * invMassA;
+          b.x += nx * correction * invMassB;
+          b.y += ny * correction * invMassB;
+
+          const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+          const normalVelocity = rvx * nx + rvy * ny;
           let normalImpulse = 0;
-          if (relativeVelocity < 0) {
-            normalImpulse = -(1 + CONFIG.restitution) * relativeVelocity / (1 / a.mass + 1 / b.mass);
-            const ix = normalImpulse * nx, iy = normalImpulse * ny;
-            a.vx -= ix / a.mass; a.vy -= iy / a.mass;
-            b.vx += ix / b.mass; b.vy += iy / b.mass;
-          }
-          // Tangential friction transfers a little energy into rotation, so world roll instead of sliding like rigid tiles.
-          const tx = -ny, ty = nx;
-          const tangentVelocity = (b.vx - a.vx) * tx + (b.vy - a.vy) * ty - (a.angularVelocity * a.radius + b.angularVelocity * b.radius);
-          const inertiaA = Math.max(1, .5 * a.mass * a.radius * a.radius);
-          const inertiaB = Math.max(1, .5 * b.mass * b.radius * b.radius);
-          const tangentDenom = 1 / a.mass + 1 / b.mass + a.radius * a.radius / inertiaA + b.radius * b.radius / inertiaB;
-          const maxFriction = Math.max(2, normalImpulse * .28);
-          const tangentImpulse = clamp(-tangentVelocity / tangentDenom, -maxFriction, maxFriction);
-          a.vx -= tx * tangentImpulse / a.mass; a.vy -= ty * tangentImpulse / a.mass;
-          b.vx += tx * tangentImpulse / b.mass; b.vy += ty * tangentImpulse / b.mass;
-          a.angularVelocity = clamp(a.angularVelocity - tangentImpulse * a.radius / inertiaA, -9, 9);
-          b.angularVelocity = clamp(b.angularVelocity + tangentImpulse * b.radius / inertiaB, -9, 9);
-          if (Math.abs(relativeVelocity) > 55) {
-            const squash = Math.min(.16, Math.abs(relativeVelocity) * .00028);
-            a.squashX = Math.max(a.squashX || 1, 1 + squash); a.squashY = Math.min(a.squashY || 1, 1 - squash);
-            b.squashX = Math.max(b.squashX || 1, 1 + squash); b.squashY = Math.min(b.squashY || 1, 1 - squash);
+          if (normalVelocity < 0) {
+            const restitution = Math.abs(normalVelocity) < 42 ? 0 : CONFIG.restitution;
+            normalImpulse = -(1 + restitution) * normalVelocity / invMassSum;
+            const impulseX = normalImpulse * nx, impulseY = normalImpulse * ny;
+            a.vx -= impulseX * invMassA; a.vy -= impulseY * invMassA;
+            b.vx += impulseX * invMassB; b.vy += impulseY * invMassB;
           }
 
-          if (a.level === b.level && distance < minDistance * 1.015) {
+          // Tangential contact velocity includes both surface spins. Friction therefore
+          // converts sliding into rotation instead of letting spheres skate like tiles.
+          const tx = -ny, ty = nx;
+          const inertiaA = bodyInertia(a), inertiaB = bodyInertia(b);
+          const tangentVelocity = (b.vx - a.vx) * tx + (b.vy - a.vy) * ty
+            - a.angularVelocity * a.radius - b.angularVelocity * b.radius;
+          const tangentDenominator = invMassSum
+            + (a.radius * a.radius) / inertiaA
+            + (b.radius * b.radius) / inertiaB;
+          if (normalImpulse > 0 && tangentDenominator > 0) {
+            let tangentImpulse = -tangentVelocity / tangentDenominator;
+            const frictionLimit = CONFIG.contactFriction * normalImpulse;
+            tangentImpulse = clamp(tangentImpulse, -frictionLimit, frictionLimit);
+            const jx = tangentImpulse * tx, jy = tangentImpulse * ty;
+            a.vx -= jx * invMassA; a.vy -= jy * invMassA;
+            b.vx += jx * invMassB; b.vy += jy * invMassB;
+            // Screen-space positive angular velocity is clockwise.
+            a.angularVelocity -= tangentImpulse * a.radius / inertiaA;
+            b.angularVelocity -= tangentImpulse * b.radius / inertiaB;
+          }
+
+          if (a.level === b.level && overlap > 0.12) {
             const key = a.id < b.id ? `${a.id}:${b.id}` : `${b.id}:${a.id}`;
             if (!seenMerge.has(key)) { seenMerge.add(key); mergePairs.push([a.id, b.id]); }
           }
         }
       }
     }
+    for (const body of bodies) {
+      body.angularVelocity = clamp(body.angularVelocity, -CONFIG.maxAngularSpeed, CONFIG.maxAngularSpeed);
+    }
     if (mergePairs.length) performMerges(mergePairs);
+  }
+
+  function solveWallFriction(body, contactSide, normalImpulse) {
+    if (normalImpulse <= 0) return;
+    const inertia = bodyInertia(body);
+    const invMass = 1 / body.mass;
+    // Left/right wall contact points have opposite spin directions.
+    const spinSign = contactSide === 'left' ? -1 : 1;
+    const slip = body.vy + spinSign * body.angularVelocity * body.radius;
+    const denominator = invMass + (body.radius * body.radius) / inertia;
+    let tangentImpulse = -slip / denominator;
+    const limit = CONFIG.contactFriction * normalImpulse;
+    tangentImpulse = clamp(tangentImpulse, -limit, limit);
+    body.vy += tangentImpulse * invMass;
+    body.angularVelocity += spinSign * tangentImpulse * body.radius / inertia;
+  }
+
+  function solveFloorFriction(body, normalImpulse) {
+    if (normalImpulse <= 0) return;
+    const inertia = bodyInertia(body);
+    const invMass = 1 / body.mass;
+    // At the bottom contact, clockwise spin moves the surface left.
+    const slip = body.vx - body.angularVelocity * body.radius;
+    const denominator = invMass + (body.radius * body.radius) / inertia;
+    let tangentImpulse = -slip / denominator;
+    const limit = CONFIG.contactFriction * normalImpulse;
+    tangentImpulse = clamp(tangentImpulse, -limit, limit);
+    body.vx += tangentImpulse * invMass;
+    body.angularVelocity -= tangentImpulse * body.radius / inertia;
   }
 
   function performMerges(pairs) {
@@ -800,31 +865,58 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
       if (modeHudClock >= .25) { modeHudClock = 0; updateHud(); }
       if (modeTimer <= 0) { endGame(); return; }
     }
+
     for (const body of bodies) {
       body.age += dt;
-      body.angle = (body.angle || 0) + (body.angularVelocity || 0) * dt;
-      body.angularVelocity = (body.angularVelocity || 0) * Math.exp(-1.05 * dt);
-      body.squashX = 1 + ((body.squashX || 1) - 1) * Math.exp(-16 * dt);
-      body.squashY = 1 + ((body.squashY || 1) - 1) * Math.exp(-16 * dt);
+      body.prevX = body.x; body.prevY = body.y; body.prevAngle = body.angle;
+      body.angle += body.angularVelocity * dt;
+      body.angularVelocity *= Math.exp(-CONFIG.angularAirDrag * dt);
       body.vy += CONFIG.gravity * dt;
       body.vx *= Math.pow(CONFIG.airDrag, dt * 60);
       body.vy *= Math.pow(CONFIG.airDrag, dt * 60);
       body.x += body.vx * dt;
       body.y += body.vy * dt;
-      const left = body.radius + 7, right = width - body.radius - 7, floor = height - body.radius - 8;
-      if (body.x < left) { body.x = left; if (body.vx < 0) body.vx = -body.vx * CONFIG.wallBounce; body.vy *= 0.995; }
-      if (body.x > right) { body.x = right; if (body.vx > 0) body.vx = -body.vx * CONFIG.wallBounce; body.vy *= 0.995; }
+
+      const left = body.radius + 7;
+      const right = width - body.radius - 7;
+      const floor = height - body.radius - 8;
+
+      if (body.x < left) {
+        body.x = left;
+        if (body.vx < 0) {
+          const impact = -body.vx;
+          body.vx = impact * CONFIG.wallBounce;
+          solveWallFriction(body, 'left', body.mass * impact * (1 + CONFIG.wallBounce));
+        }
+      } else if (body.x > right) {
+        body.x = right;
+        if (body.vx > 0) {
+          const impact = body.vx;
+          body.vx = -impact * CONFIG.wallBounce;
+          solveWallFriction(body, 'right', body.mass * impact * (1 + CONFIG.wallBounce));
+        }
+      }
+
       if (body.y > floor) {
         body.y = floor;
-        if (body.vy > 0) {
-          const impact = body.vy; body.vy = -body.vy * CONFIG.restitution;
-          if (impact > 65) { const squash = Math.min(.18, impact * .00032); body.squashX = 1 + squash; body.squashY = 1 - squash; }
+        const impact = Math.max(0, body.vy);
+        let normalImpulse = 0;
+        if (impact > 0) {
+          const bounce = impact > 42 ? CONFIG.restitution : 0;
+          normalImpulse = body.mass * impact * (1 + bounce);
+          body.vy = -impact * bounce;
         }
-        body.angularVelocity += clamp(body.vx / Math.max(100, body.radius * 22), -.12, .12);
-        body.vx *= 0.985; if (Math.abs(body.vy) < 18) body.vy = 0;
+        // Even a resting body receives support impulse from gravity; this lets
+        // floor friction settle it into a natural rolling condition.
+        normalImpulse = Math.max(normalImpulse, body.mass * CONFIG.gravity * dt);
+        solveFloorFriction(body, normalImpulse);
+        if (Math.abs(body.vy) < 12) body.vy = 0;
       }
+      body.angularVelocity = clamp(body.angularVelocity, -CONFIG.maxAngularSpeed, CONFIG.maxAngularSpeed);
     }
+
     resolveCollisions(dt);
+
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i]; p.life -= dt; p.vy += 430 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.985; p.rotation += p.spin * dt;
       if (p.life <= 0) particles.splice(i, 1);
@@ -873,11 +965,15 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     ctx.restore();
   }
 
-  function drawCelestialBody(body, targetContext = ctx) {
-    const p = targetContext, { x, y, radius: r, level } = body;
+  function drawCelestialBody(body, targetContext = ctx, interpolation = 1) {
+    const p = targetContext;
+    const alpha = clamp(interpolation, 0, 1);
+    const x = Number.isFinite(body.prevX) ? body.prevX + (body.x - body.prevX) * alpha : body.x;
+    const y = Number.isFinite(body.prevY) ? body.prevY + (body.y - body.prevY) * alpha : body.y;
+    const r = body.radius, level = body.level;
     const item = CELESTIAL_BODIES[clamp(level, 0, CELESTIAL_BODIES.length - 1)];
-    const angle = Number.isFinite(body.angle) ? body.angle : 0;
-    p.save(); p.translate(x, y); p.rotate(angle); // Celestial bodies stay rigid; impact deformation is disabled.
+    const angle = Number.isFinite(body.angle) ? (Number.isFinite(body.prevAngle) ? body.prevAngle + (body.angle - body.prevAngle) * alpha : body.angle) : 0;
+    p.save(); p.translate(x, y); p.rotate(angle); // Celestial bodies are rigid spheres; spin is driven by contact friction.
     // Saturn and Uranus have their rings behind the globe.
     if (item.name === 'Saturn' || item.name === 'Uranus') {
       p.save(); p.rotate(item.name === 'Saturn' ? -.18 : .25);
@@ -888,7 +984,9 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
       p.restore();
     }
     p.shadowColor = 'rgba(0,0,0,.55)'; p.shadowBlur = Math.max(3, r * .22); p.shadowOffsetY = Math.max(1.5, r * .10);
-    p.beginPath(); if (['Aegaeon','Anthe','Methone','Pallene','Deimos','Phobos'].includes(item.name)) p.ellipse(0,0,r*.98,r*(item.name==='Aegaeon'?.72:item.name==='Phobos'?.78:item.name==='Anthe'?.82:.86),-.18,0,Math.PI*2); else p.arc(0, 0, r * .94, 0, Math.PI * 2);
+    // Every playable celestial body is rendered as a circular sphere; the artwork
+    // rotates as a rigid surface with its physical angular velocity.
+    p.beginPath(); p.arc(0, 0, r * .94, 0, Math.PI * 2);
     const grad = p.createRadialGradient(-r * .36, -r * .42, r * .04, 0, 0, r * 1.2);
     grad.addColorStop(0, item.colors[0]); grad.addColorStop(.66, item.colors[1]); grad.addColorStop(1, item.colors[2]);
     p.fillStyle = grad; p.fill(); p.shadowColor = 'transparent'; p.shadowBlur = 0; p.shadowOffsetY = 0;
@@ -976,7 +1074,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     if (!iconCanvas) return;
     const iconContext = iconCanvas.getContext('2d');
     iconContext.clearRect(0, 0, iconCanvas.width, iconCanvas.height);
-    drawCelestialBody({ x: 32, y: 34, radius, level: Number(level), angle: -.05, squashX: 1, squashY: 1 }, iconContext);
+    drawCelestialBody({ x: 32, y: 34, radius, level: Number(level), angle: -.05 }, iconContext);
     host.setAttribute('aria-label', `Next world: ${CELESTIAL_BODIES[level].name}`);
   }
 
@@ -996,7 +1094,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
       const iconCanvas = node.querySelector('.evolution-canvas'); if (!iconCanvas) return;
       const iconContext = iconCanvas.getContext('2d'); iconContext.clearRect(0, 0, iconCanvas.width, iconCanvas.height);
       const level = Number(node.dataset.level); const radius = 5 + level * 1.25;
-      drawCelestialBody({ x: 32, y: 34, radius, level, angle: -.06, squashX: 1, squashY: 1 }, iconContext);
+      drawCelestialBody({ x: 32, y: 34, radius, level, angle: -.06 }, iconContext);
     });
   }
 
@@ -1054,7 +1152,8 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     drawBackground(); drawDangerLine(); drawAim();
     // Draw smaller worlds first so the closest world is visually on top.
     const sorted = bodies.slice().sort((a, b) => a.radius - b.radius);
-    for (const body of sorted) drawCelestialBody(body);
+    const renderAlpha = accumulator / CONFIG.fixedStep;
+    for (const body of sorted) drawCelestialBody(body, ctx, renderAlpha);
     drawParticles(); drawBombAim();
     if (state === 'playing' && bodies.length >= CONFIG.maxBodies - 4) {
       ctx.save(); ctx.fillStyle = 'rgba(255,215,122,.88)'; ctx.font = '900 10px system-ui'; ctx.textAlign = 'center';
@@ -1071,12 +1170,12 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     if (state === 'playing') {
       accumulator += frameTime;
       let steps = 0;
-      while (accumulator >= CONFIG.fixedStep && steps < 3) {
+      while (accumulator >= CONFIG.fixedStep && steps < CONFIG.maxSubSteps) {
         elapsed += CONFIG.fixedStep;
         updatePhysics(CONFIG.fixedStep);
         accumulator -= CONFIG.fixedStep; steps++;
       }
-      if (steps >= 3) accumulator = 0; // Drop excess backlog instead of freezing after a background tab.
+      if (steps >= CONFIG.maxSubSteps) accumulator = Math.min(accumulator, CONFIG.fixedStep); // Bound catch-up work on slow devices.
       lastFrameStats = { steps, bodies: bodies.length };
     } else {
       // Keep particles moving gently on overlays without advancing the puzzle.
@@ -1197,7 +1296,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   // A tiny read-only hook supports automated smoke tests; it exposes no game controls.
   Object.defineProperty(window, '__SOLAR_MERGE_STATUS__', {
     configurable: false, enumerable: false,
-    get: () => ({ state, score, best, worlds: bodies.length, width, height, hud: scoreEl.textContent, bombs, swaps, currentLevel, nextLevel, afterNextLevel, combo, gameMode, dropCount, modeTimer, undoUsed, hasUndo: !!undoSnapshot, reviveUsed, completedThisRun, worldLevels: CELESTIAL_BODIES.map(world => ({ name: world.name, type: world.kind, diameterKm: world.diameterKm, radius: world.radius })), bodyKinematics: bodies.slice(0,5).map(body => ({id:body.id,level:body.level,x:body.x,y:body.y,angle:body.angle,angularVelocity:body.angularVelocity})), stats: { ...stats } })
+    get: () => ({ state, score, best, worlds: bodies.length, width, height, hud: scoreEl.textContent, bombs, swaps, currentLevel, nextLevel, afterNextLevel, combo, gameMode, dropCount, modeTimer, undoUsed, hasUndo: !!undoSnapshot, reviveUsed, completedThisRun, worldLevels: CELESTIAL_BODIES.map(world => ({ name: world.name, type: world.kind, diameterKm: world.diameterKm, radius: world.radius })), bodyKinematics: bodies.slice(0,12).map(body => ({id:body.id,level:body.level,x:body.x,y:body.y,vx:body.vx,vy:body.vy,angle:body.angle,angularVelocity:body.angularVelocity,radius:body.radius,rollingSlip:body.vx-body.angularVelocity*body.radius})), physics: { fixedStep: CONFIG.fixedStep, gravity: CONFIG.gravity, restitution: CONFIG.restitution, contactFriction: CONFIG.contactFriction, collisionPasses: CONFIG.collisionPasses, maxAngularSpeed: CONFIG.maxAngularSpeed }, stats: { ...stats } })
   });
 })();
 </script>
