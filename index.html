@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#09141a">
-<meta name="description" content="Fruit Merge 2 — a kawaii fruit merge puzzle with rolling physics, 5 offline modes, power-ups and local saves.">
-<title>Fruit Merge 2 — GAMERKie</title>
+<meta name="description" content="Solar Merge — a space-themed celestial merge puzzle with 23 celestial bodies, dwarf planets and planets, rolling physics, offline modes and local saves.">
+<title>Solar Merge — GAMERKie</title>
 <style> 
 :root{
   color-scheme:light;
-  --sky:#8bdcff;--sky2:#e8f6ff;--blue:#668be8;--blue2:#4e65bd;
-  --pink:#f65a9d;--gold:#ffbf35;--ink:#263c76;--muted:#7b82b4;
-  --white:#fffdf7;--shadow:0 12px 30px rgba(21,92,150,.18)
+  --sky:#1c3c75;--sky2:#101c3a;--blue:#668be8;--blue2:#4e65bd;
+  --pink:#f65a9d;--gold:#ffbf35;--ink:#e8f2ff;--muted:#9fb5df;
+  --white:#fffdf7;--shadow:0 12px 30px rgba(0,0,0,.35)
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#68cafa;font-family:Inter,ui-rounded,"Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
-body{display:flex;justify-content:center;align-items:stretch;overscroll-behavior:none;background:linear-gradient(145deg,#c9eaff 0%,#f9d7ec 58%,#fff0cf 100%)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08132d;font-family:Inter,ui-rounded,"Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+body{display:flex;justify-content:center;align-items:stretch;overscroll-behavior:none;background:radial-gradient(ellipse at 50% 0%,#243f79 0%,#0c1837 55%,#050a1a 100%)}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
-.app{position:relative;width:min(100%,520px);height:100%;height:100dvh;min-height:0;padding:calc(8px + env(safe-area-inset-top)) 11px calc(7px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,rgba(255,255,255,.66),transparent 45%),linear-gradient(155deg,#bfe8ff 0%,#f8d8ee 58%,#fff1d4 100%);}
+.app{position:relative;width:min(100%,520px);height:100%;height:100dvh;min-height:0;padding:calc(8px + env(safe-area-inset-top)) 11px calc(7px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,rgba(94,142,255,.24),transparent 45%),linear-gradient(155deg,#182f60 0%,#111a3b 58%,#090f25 100%);}
 .app:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1.3px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 82%)}
 .topbar,.hud,.evolution-panel,.footer-controls{position:relative;z-index:2;flex-shrink:0}
 .topbar{height:47px;display:flex;align-items:center;gap:8px}
 .brand-mark{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#bceeff);border:3px solid #fff;box-shadow:0 4px 0 #2996df,0 6px 13px rgba(0,77,143,.2);color:#0875c8;font-weight:1000;font-size:16px;letter-spacing:-2px;text-shadow:0 1px #fff}
 .brand-copy{min-width:0;flex:1;text-align:center;line-height:1.02}
-.brand-copy strong{display:block;font-size:clamp(18px,5vw,24px);font-weight:1000;letter-spacing:-.8px;color:#fff;text-shadow:0 2px 0 #166fbb,0 4px 0 #0b5595,0 6px 10px rgba(0,50,100,.23)}
+.brand-copy strong{display:block;font-size:clamp(18px,5vw,24px);font-weight:1000;letter-spacing:-.8px;color:#fff;text-shadow:0 2px 0 #334d9c,0 4px 0 #101b55,0 6px 10px rgba(0,0,0,.4)}
 .brand-copy strong span{color:#ffdf4b}.brand-copy small{display:block;margin-top:4px;color:#fff;font-size:7px;font-weight:950;letter-spacing:2px;text-shadow:0 1px 3px #2688bf}
 .top-actions{display:flex;gap:5px}
 .icon-btn{width:37px;height:37px;border:2px solid #fff;border-radius:50%;background:linear-gradient(145deg,#fff,#d6f5ff);display:grid;place-items:center;font-size:16px;box-shadow:0 4px 0 #238bcf,0 6px 11px rgba(0,67,124,.16);color:#1478bc}
@@ -34,20 +34,20 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
 .stat-label{display:block;font-size:7px;font-weight:1000;letter-spacing:1.2px;color:#4a86ad}
 .stat-value{display:block;margin-top:3px;font-variant-numeric:tabular-nums;font-size:clamp(18px,5vw,22px);line-height:1;font-weight:1000;color:#13558e;white-space:nowrap}
 .stat.score .stat-value{color:#f39a12;text-shadow:0 1px #fff}.next-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1px}
-.next-fruit{display:grid;place-items:center;width:100%;height:35px;line-height:1;filter:drop-shadow(0 2px 2px rgba(50,100,130,.2))}.next-fruit-canvas{display:block;width:34px;height:34px;max-width:100%;object-fit:contain}
-.field-wrap{position:relative;z-index:1;flex:1;min-height:190px;overflow:hidden;border-radius:29px;border:4px solid rgba(255,255,255,.96);background:linear-gradient(180deg,#e8f6ff 0%,#d8eaff 42%,#f5d9ef 100%);box-shadow:inset 0 0 0 2px rgba(171,139,223,.28),0 8px 0 rgba(152,119,204,.28),0 15px 28px rgba(85,83,153,.15);isolation:isolate}
+.next-world{display:grid;place-items:center;width:100%;height:35px;line-height:1;filter:drop-shadow(0 2px 2px rgba(50,100,130,.2))}.next-world-canvas{display:block;width:34px;height:34px;max-width:100%;object-fit:contain}
+.field-wrap{position:relative;z-index:1;flex:1;min-height:190px;overflow:hidden;border-radius:29px;border:4px solid rgba(255,255,255,.96);background:radial-gradient(ellipse at 50% 0%,rgba(73,111,195,.42),transparent 48%),linear-gradient(180deg,#101b3a 0%,#111934 50%,#070d20 100%);box-shadow:inset 0 0 0 2px rgba(137,166,255,.18),0 8px 0 rgba(39,57,112,.7),0 15px 28px rgba(0,0,0,.32);isolation:isolate}
 .field-wrap:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.44;background:radial-gradient(ellipse at 15% 12%,rgba(255,255,255,.95),transparent 22%),radial-gradient(ellipse at 88% 31%,rgba(255,255,255,.8),transparent 24%),linear-gradient(90deg,transparent 49.8%,rgba(255,255,255,.13) 50%,transparent 50.2%)}
 #gameCanvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
 .canvas-glow{position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 25px rgba(255,255,255,.22)}
 .combo-toast{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;color:#fff;font-size:clamp(19px,6vw,28px);font-weight:1000;font-style:italic;-webkit-text-stroke:1px #ed7a22;text-shadow:0 3px 0 #a54a15,0 6px 14px rgba(0,70,120,.25);letter-spacing:1px;white-space:nowrap;transition:opacity .15s,transform .15s}
 .combo-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.evolution-panel{height:75px;min-height:75px;padding:7px 7px 5px;border:3px solid #fff;border-radius:20px;background:linear-gradient(180deg,#fffef5,#fff0c8);box-shadow:0 4px 0 #e8b96a,0 8px 16px rgba(74,116,150,.13);overflow:hidden}
-.evolution-title{text-align:center;font-size:7px;line-height:1;font-weight:1000;letter-spacing:1.6px;color:#b17a29;margin-bottom:5px;text-shadow:0 1px #fff}
-.evolution-track{height:47px;display:flex;align-items:center;justify-content:space-between;gap:0;width:100%}
-.evolution-fruit{width:0;min-width:0;flex:1;display:grid;place-items:center;line-height:1;font-size:clamp(16px,4.8vw,24px);filter:drop-shadow(0 2px 1px rgba(125,86,30,.15));transform:translateY(var(--bob,0))}
- .evolution-fruit:nth-child(4n+1){font-size:clamp(14px,4.2vw,21px)}
-.evolution-canvas{display:block;width:clamp(17px,5.6vw,28px);height:clamp(17px,5.6vw,28px);max-width:100%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(95,62,53,.14))}
-.evolution-arrow{flex:0 0 8px;text-align:center;color:#f6a72c;font-size:10px;font-weight:1000;text-shadow:0 1px #fff}
+.evolution-panel{height:75px;min-height:75px;padding:7px 7px 5px;border:2px solid rgba(169,194,255,.85);border-radius:20px;background:linear-gradient(180deg,#1b2d58,#101a39);box-shadow:0 4px 0 #091229,0 8px 16px rgba(0,0,0,.24);overflow:hidden}
+.evolution-title{text-align:center;font-size:7px;line-height:1;font-weight:1000;letter-spacing:1.6px;color:#ffcf65;margin-bottom:5px;text-shadow:0 1px #1a2445}
+.evolution-track{height:47px;display:flex;align-items:center;justify-content:flex-start;gap:2px;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}.evolution-track::-webkit-scrollbar{display:none}
+.evolution-world{width:auto;min-width:0;flex:0 0 clamp(21px,5.1vw,28px);display:grid;place-items:center;line-height:1;font-size:clamp(12px,3vw,18px);filter:drop-shadow(0 2px 1px rgba(0,0,0,.35));transform:translateY(var(--bob,0))}
+ .evolution-world:nth-child(4n+1){font-size:clamp(14px,4.2vw,21px)}
+.evolution-canvas{display:block;width:clamp(17px,5.4vw,28px);height:clamp(17px,5.4vw,28px);max-width:100%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(95,62,53,.14))}
+.evolution-arrow{flex:0 0 5px;text-align:center;color:#ffce67;font-size:10px;font-weight:1000;text-shadow:0 1px #0c1530}
 .footer-controls{display:flex;align-items:center;justify-content:center;gap:9px;min-height:43px}
 .power-group{display:flex;justify-content:center;gap:7px;width:100%;min-width:0}
 .power-btn{height:42px;min-width:0;flex:1;max-width:145px;display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 10px;border:2px solid #fff;border-radius:24px;background:linear-gradient(180deg,#fff,#e8f8ff);box-shadow:0 4px 0 #47a6d8,0 6px 12px rgba(30,100,160,.12);text-align:left;transition:transform .12s,opacity .12s,border-color .12s;color:#1a6398}
@@ -56,22 +56,22 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
 .power-copy{min-width:0;line-height:1.05}.power-copy b{display:block;font-size:9px;font-weight:1000;letter-spacing:.8px}.power-copy small{display:block;margin-top:3px;color:#6091b4;font-size:7px;font-weight:900}
 .tip{display:none}
 .overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(16,93,145,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);transition:opacity .18s}
-.overlay.hidden{display:none}.dialog{width:min(100%,340px);padding:23px 19px 18px;border:3px solid #fff;border-radius:27px;background:linear-gradient(155deg,#fffdf3,#e5f8ff 82%);box-shadow:0 10px 0 rgba(31,127,183,.45),0 24px 65px rgba(0,61,112,.28);text-align:center;position:relative;overflow:hidden;color:#154e7f}
+.overlay.hidden{display:none}.dialog{width:min(100%,340px);padding:23px 19px 18px;border:3px solid #fff;border-radius:27px;background:linear-gradient(155deg,#f3f6ff,#dce8ff 82%);box-shadow:0 10px 0 rgba(39,57,112,.8),0 24px 65px rgba(0,0,0,.4);text-align:center;position:relative;overflow:hidden;color:#203b78}
 .dialog:before{content:"";position:absolute;left:-50px;right:-50px;top:-94px;height:170px;background:radial-gradient(ellipse,rgba(83,204,255,.25),transparent 68%);pointer-events:none}.dialog>*{position:relative}
-.dialog-fruits{font-size:39px;letter-spacing:3px;filter:drop-shadow(0 4px 4px rgba(0,70,100,.16));margin-bottom:5px}
+.dialog-worlds{font-size:39px;letter-spacing:3px;filter:drop-shadow(0 4px 4px rgba(0,70,100,.16));margin-bottom:5px}
 .dialog h1{font-size:clamp(28px,8vw,37px);line-height:1;margin:5px 0 8px;font-weight:1000;letter-spacing:-1px;color:#ffad23;text-shadow:0 2px 0 #fff,0 4px 0 #b86c17,0 7px 12px rgba(0,70,110,.14)}
 .dialog .subtitle{margin:0 auto 17px;max-width:265px;color:#5484a6;font-size:12px;line-height:1.55}
 .primary-btn,.secondary-btn{width:100%;min-height:47px;padding:12px 17px;border-radius:16px;font-weight:1000;letter-spacing:1px;font-size:12px;transition:transform .12s,filter .12s}
 .primary-btn{color:#fff;background:linear-gradient(180deg,#ffcf47,#f39a18);box-shadow:0 5px 0 #bf7011,inset 0 1px rgba(255,255,255,.65)}
 .secondary-btn{margin-top:9px;background:linear-gradient(180deg,#fff,#e7f7ff);border:2px solid #fff;box-shadow:0 3px 0 #9acfe9;color:#2878a7}.secondary-btn[hidden]{display:none!important}.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}.mode-btn{min-height:34px;padding:7px 6px;border:2px solid #fff;border-radius:12px;background:linear-gradient(180deg,#fff,#f4eaff);box-shadow:0 3px 0 #b9a9db;color:#61518f;font-size:9px;font-weight:1000;letter-spacing:.45px}.mode-btn:active{transform:translateY(1px)}
-.home-actions{display:flex;gap:9px}.home-actions .secondary-btn{width:50%;padding-left:7px;padding-right:7px}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 17px}.stat-tile{padding:12px 8px;border-radius:14px;background:rgba(100,194,235,.14);border:1px solid rgba(78,157,206,.18)}.stat-tile small{display:block;color:#5d8eb0;font-size:8px;letter-spacing:1px;font-weight:900}.stat-tile b{display:block;margin-top:6px;font-size:21px;color:#ed9b18;font-variant-numeric:tabular-nums}.evolution-fruit.is-current{background:#ffe6a4;border-radius:12px;outline:2px solid #ffbe35;filter:drop-shadow(0 2px 3px rgba(190,120,20,.25));transform:translateY(-2px) scale(1.08)}
+.home-actions{display:flex;gap:9px}.home-actions .secondary-btn{width:50%;padding-left:7px;padding-right:7px}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 17px}.stat-tile{padding:12px 8px;border-radius:14px;background:rgba(64,103,180,.12);border:1px solid rgba(78,117,206,.22)}.stat-tile small{display:block;color:#5d8eb0;font-size:8px;letter-spacing:1px;font-weight:900}.stat-tile b{display:block;margin-top:6px;font-size:21px;color:#ed9b18;font-variant-numeric:tabular-nums}.evolution-world.is-current{background:#ffe6a4;border-radius:12px;outline:2px solid #ffbe35;filter:drop-shadow(0 2px 3px rgba(190,120,20,.25));transform:translateY(-2px) scale(1.08)}
 .dialog-note{display:block;margin-top:14px;color:#79a2bd;font-size:9px;font-weight:900;letter-spacing:1.1px}
-.result-row{display:flex;gap:9px;margin:14px 0 17px}.result-box{flex:1;padding:10px 7px;background:rgba(100,194,235,.14);border:1px solid rgba(78,157,206,.18);border-radius:13px}.result-box small{display:block;color:#5d8eb0;font-size:8px;letter-spacing:1.3px;font-weight:900}.result-box b{display:block;margin-top:5px;font-size:22px;color:#ed9b18;font-variant-numeric:tabular-nums}
+.result-row{display:flex;gap:9px;margin:14px 0 17px}.result-box{flex:1;padding:10px 7px;background:rgba(64,103,180,.12);border:1px solid rgba(78,117,206,.22);border-radius:13px}.result-box small{display:block;color:#5d8eb0;font-size:8px;letter-spacing:1.3px;font-weight:900}.result-box b{display:block;margin-top:5px;font-size:22px;color:#ed9b18;font-variant-numeric:tabular-nums}
 .how-list{margin:13px 0 17px;padding:0;list-style:none;text-align:left;color:#477b9e;font-size:11px;line-height:1.5}.how-list li{display:flex;gap:9px;margin:9px 0;align-items:flex-start}.how-list i{font-style:normal;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#dff5ff;display:grid;place-items:center;color:#1688ca;font-weight:1000}
 .tiny-footer{position:relative;z-index:1;text-align:center;color:rgba(255,255,255,.82);font-size:7px;font-weight:950;letter-spacing:1.5px;flex-shrink:0;text-shadow:0 1px 3px #399bd0}
 @media (min-height:820px){.app{gap:9px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}.field-wrap{max-height:710px}.evolution-panel{height:81px;min-height:81px}.evolution-track{height:52px}}
-@media (max-height:650px){.app{min-height:0;gap:5px;padding-top:4px;padding-bottom:4px}.topbar{height:37px}.brand-mark{width:32px;height:32px}.icon-btn{width:32px;height:32px}.hud{height:49px;padding:2px 6px}.stat{padding:5px}.stat-value{font-size:18px}.field-wrap{min-height:165px;border-radius:20px}.evolution-panel{height:58px;min-height:58px;padding:4px 6px}.evolution-title{font-size:6px;margin-bottom:2px}.evolution-track{height:38px}.evolution-fruit{font-size:17px}.evolution-arrow{font-size:8px;flex-basis:6px}.footer-controls{min-height:34px}.power-btn{height:33px;min-width:100px;padding:3px 7px}.power-icon{height:24px;width:24px;flex-basis:24px;font-size:15px}.power-copy b{font-size:8px}.power-copy small{font-size:7px}.tiny-footer{display:none}}
-@media (max-height:520px){.app{gap:3px;padding-top:3px;padding-bottom:3px}.topbar{height:33px}.brand-mark{width:29px;height:29px}.hud{height:43px}.field-wrap{min-height:125px}.evolution-panel{height:51px;min-height:51px}.evolution-track{height:32px}.evolution-fruit{font-size:15px}.evolution-canvas{width:clamp(16px,4.8vw,24px);height:clamp(16px,4.8vw,24px)}.evolution-arrow{flex-basis:5px;font-size:7px}.footer-controls{min-height:30px}.power-btn{height:29px}.overlay{padding:8px}.dialog{width:min(100%,360px);max-height:calc(100dvh - 16px);overflow-y:auto;padding:10px 14px;border-radius:18px}.dialog-fruits{font-size:25px;margin-bottom:1px}.dialog h1{font-size:24px;margin:2px 0 4px}.dialog .subtitle{font-size:10px;line-height:1.35;margin-bottom:8px}.mode-grid{gap:5px;margin-top:6px}.mode-btn{min-height:30px;font-size:8px;padding:5px}.primary-btn,.secondary-btn{min-height:35px;padding:8px 12px;font-size:10px;border-radius:11px}.secondary-btn{margin-top:5px}.dialog-note{margin-top:7px;font-size:7px}.result-row{margin:7px 0 9px;gap:7px}.result-box{padding:6px}.result-box b{font-size:17px;margin-top:3px}.how-list{margin:7px 0 9px;font-size:9px;line-height:1.3}.how-list li{gap:7px;margin:5px 0}.how-list i{width:19px;height:19px;flex-basis:19px;border-radius:6px}}
+@media (max-height:650px){.app{min-height:0;gap:5px;padding-top:4px;padding-bottom:4px}.topbar{height:37px}.brand-mark{width:32px;height:32px}.icon-btn{width:32px;height:32px}.hud{height:49px;padding:2px 6px}.stat{padding:5px}.stat-value{font-size:18px}.field-wrap{min-height:165px;border-radius:20px}.evolution-panel{height:58px;min-height:58px;padding:4px 6px}.evolution-title{font-size:6px;margin-bottom:2px}.evolution-track{height:38px}.evolution-world{font-size:17px}.evolution-arrow{font-size:8px;flex-basis:6px}.footer-controls{min-height:34px}.power-btn{height:33px;min-width:100px;padding:3px 7px}.power-icon{height:24px;width:24px;flex-basis:24px;font-size:15px}.power-copy b{font-size:8px}.power-copy small{font-size:7px}.tiny-footer{display:none}}
+@media (max-height:520px){.app{gap:3px;padding-top:3px;padding-bottom:3px}.topbar{height:33px}.brand-mark{width:29px;height:29px}.hud{height:43px}.field-wrap{min-height:125px}.evolution-panel{height:51px;min-height:51px}.evolution-track{height:32px}.evolution-world{font-size:15px}.evolution-canvas{width:clamp(16px,4.8vw,24px);height:clamp(16px,4.8vw,24px)}.evolution-arrow{flex-basis:5px;font-size:7px}.footer-controls{min-height:30px}.power-btn{height:29px}.overlay{padding:8px}.dialog{width:min(100%,360px);max-height:calc(100dvh - 16px);overflow-y:auto;padding:10px 14px;border-radius:18px}.dialog-worlds{font-size:25px;margin-bottom:1px}.dialog h1{font-size:24px;margin:2px 0 4px}.dialog .subtitle{font-size:10px;line-height:1.35;margin-bottom:8px}.mode-grid{gap:5px;margin-top:6px}.mode-btn{min-height:30px;font-size:8px;padding:5px}.primary-btn,.secondary-btn{min-height:35px;padding:8px 12px;font-size:10px;border-radius:11px}.secondary-btn{margin-top:5px}.dialog-note{margin-top:7px;font-size:7px}.result-row{margin:7px 0 9px;gap:7px}.result-box{padding:6px}.result-box b{font-size:17px;margin-top:3px}.how-list{margin:7px 0 9px;font-size:9px;line-height:1.3}.how-list li{gap:7px;margin:5px 0}.how-list i{width:19px;height:19px;flex-basis:19px;border-radius:6px}}
 @media (min-width:700px){body{align-items:center}.app{height:min(96dvh,900px);border:2px solid rgba(255,255,255,.65);border-radius:30px;box-shadow:var(--shadow)}.field-wrap{max-height:710px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
@@ -79,8 +79,8 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
 <body>
 <main class="app" id="app">
   <header class="topbar">
-    <div class="brand-mark" aria-hidden="true">F²</div>
-    <div class="brand-copy"><strong>Fruit <span>Merge</span> 2</strong><small id="modeLabel">CLASSIC MODE · DROP • MERGE • GROW</small></div>
+    <div class="brand-mark" aria-hidden="true">☄</div>
+    <div class="brand-copy"><strong>Solar <span>Merge</span></strong><small id="modeLabel">CLASSIC MODE · DROP • MERGE • GROW</small></div>
     <div class="top-actions">
       <button class="icon-btn" id="pauseBtn" aria-label="Pause game" title="Pause">Ⅱ</button>
       <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Sound">🔊</button>
@@ -89,41 +89,29 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   </header>
 
   <section class="hud" aria-label="Game stats">
-    <div class="stat score"><span class="stat-label">🏆 YOUR SCORE</span><strong class="stat-value" id="scoreValue">0</strong></div>
-    <div class="stat"><span class="stat-label">👑 BEST SCORE</span><strong class="stat-value" id="bestValue">0</strong></div>
-    <div class="stat next-stat"><span class="stat-label">NEXT</span><span class="next-fruit" id="nextFruit" aria-label="Next fruit"><canvas class="next-fruit-canvas" width="64" height="64" aria-hidden="true"></canvas></span></div>
-    <div class="stat next-stat"><span class="stat-label">AFTER</span><span class="next-fruit" id="afterFruit" aria-label="Fruit after next"><canvas class="next-fruit-canvas" width="64" height="64" aria-hidden="true"></canvas></span></div>
+    <div class="stat score"><span class="stat-label">🏆 COSMIC SCORE</span><strong class="stat-value" id="scoreValue">0</strong></div>
+    <div class="stat"><span class="stat-label">👑 BEST RECORD</span><strong class="stat-value" id="bestValue">0</strong></div>
+    <div class="stat next-stat"><span class="stat-label">NEXT</span><span class="next-world" id="nextWorld" aria-label="Next celestial body"><canvas class="next-world-canvas" width="64" height="64" aria-hidden="true"></canvas></span></div>
+    <div class="stat next-stat"><span class="stat-label">AFTER</span><span class="next-world" id="afterWorld" aria-label="Celestial body after next"><canvas class="next-world-canvas" width="64" height="64" aria-hidden="true"></canvas></span></div>
   </section>
 
-  <section class="field-wrap" id="fieldWrap" aria-label="Fruit merge play area">
-    <canvas id="gameCanvas" role="img" aria-label="Game board. Move your finger or mouse and release to drop a fruit. Merge matching fruits."></canvas>
+  <section class="field-wrap" id="fieldWrap" aria-label="Solar system merge play area">
+    <canvas id="gameCanvas" role="img" aria-label="Cosmic game board. Move your finger or mouse and release to drop a celestial body. Merge matching moons and planets."></canvas>
     <div class="canvas-glow"></div>
     <div class="combo-toast" id="comboToast">NICE MERGE!</div>
 
   </section>
 
-  <section class="evolution-panel" aria-label="Fruit evolution from smallest to largest">
-    <div class="evolution-title">FRUIT EVOLUTION · SMALL TO BIG</div>
-    <div class="evolution-track" aria-label="Cherry, blueberry, lemon, green apple, strawberry, orange, peach, dragon fruit, coconut, pineapple, watermelon">
-      <span class="evolution-fruit" data-level="0" title="Cherry" aria-label="Cherry"><canvas class="evolution-canvas" width="64" height="64" aria-hidden="true"></canvas></span><span class="evolution-arrow">›</span>
-      <span class="evolution-fruit" data-level="1" title="Blueberry" aria-label="Blueberry"><canvas class="evolution-canvas" width="64" height="64" aria-hidden="true"></canvas></span><span class="evolution-arrow">›</span>
-      <span class="evolution-fruit" data-level="2" title="Lemon" aria-label="Lemon"><canvas class="evolution-canvas" width="64" height="64" aria-hidden="true"></canvas></span><span class="evolution-arrow">›</span>
-      <span class="evolution-fruit" data-level="3" title="Green Apple" aria-label="Green Apple"><canvas class="evolution-canvas" width="64" height="64" aria-hidden="true"></canvas></span><span class="evolution-arrow">›</span>
-      <span class="evolution-fruit" data-level="4" title="Strawberry" aria-label="Strawberry"><canvas class="evolution-canvas" width="64" height="64" aria-hidden="true"></canvas></span><span class="evolution-arrow">›</span>
-      <span class="evolution-fruit" data-level="5" title="Orange" aria-label="Orange"><canvas class="evolution-canvas" width="64" height="64" aria-hidden="true"></canvas></span><span class="evolution-arrow">›</span>
-      <span class="evolution-fruit" data-level="6" title="Peach" aria-label="Peach"><canvas class="evolution-canvas" width="64" height="64" aria-hidden="true"></canvas></span><span class="evolution-arrow">›</span>
-      <span class="evolution-fruit" data-level="7" title="Dragon Fruit" aria-label="Dragon Fruit"><canvas class="evolution-canvas" width="64" height="64" aria-hidden="true"></canvas></span><span class="evolution-arrow">›</span>
-      <span class="evolution-fruit" data-level="8" title="Coconut" aria-label="Coconut"><canvas class="evolution-canvas" width="64" height="64" aria-hidden="true"></canvas></span><span class="evolution-arrow">›</span>
-      <span class="evolution-fruit" data-level="9" title="Pineapple" aria-label="Pineapple"><canvas class="evolution-canvas" width="64" height="64" aria-hidden="true"></canvas></span><span class="evolution-arrow">›</span>
-      <span class="evolution-fruit" data-level="10" title="Watermelon" aria-label="Watermelon"><canvas class="evolution-canvas" width="64" height="64" aria-hidden="true"></canvas></span>
-    </div>
+  <section class="evolution-panel" aria-label="Solar system evolution from smallest moon to largest planet">
+    <div class="evolution-title">COSMIC EVOLUTION · SMALL TO BIG · SWIPE TO EXPLORE</div>
+    <div class="evolution-track" id="evolutionTrack" aria-label="Celestial bodies ordered by diameter from smallest to largest"></div>
   </section>
 
     <div class="overlay" id="homeOverlay">
       <div class="dialog">
-        <div class="dialog-fruits">🍒 🍓 🍊</div>
-        <h1>FRUIT MERGE 2</h1>
-        <p class="subtitle">Drop juicy fruits, match the same ones and build the biggest fruit. How high can you score?</p>
+        <div class="dialog-worlds">🌑 🌒 🪐</div>
+        <h1>SOLAR MERGE</h1>
+        <p class="subtitle">Merge moons, dwarf planets and planets as you grow from Saturn's tiniest moonlets to mighty Jupiter. How far can you grow?</p>
         <button class="primary-btn" id="playBtn">▶ &nbsp; CLASSIC GAME</button>
         <div class="mode-grid" aria-label="Choose game mode">
           <button class="mode-btn" id="dailyModeBtn">📅 DAILY</button>
@@ -142,9 +130,9 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
 
     <div class="overlay hidden" id="pauseOverlay">
       <div class="dialog">
-        <div class="dialog-fruits">⏸️</div>
+        <div class="dialog-worlds">⏸️</div>
         <h1>PAUSED</h1>
-        <p class="subtitle">Take a breather. Your fruit tower is waiting.</p>
+        <p class="subtitle">Take a breather. Your planet pile is waiting.</p>
         <button class="primary-btn" id="resumeBtn">▶ &nbsp; RESUME</button>
         <button class="secondary-btn" id="restartBtn">↻ &nbsp; RESTART GAME</button>
         <button class="secondary-btn" id="pauseHomeBtn">⌂ &nbsp; HOME</button>
@@ -153,9 +141,9 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
 
     <div class="overlay hidden" id="overOverlay">
       <div class="dialog">
-        <div class="dialog-fruits">🍉 ✨ 🍉</div>
+        <div class="dialog-worlds">🪐 ✨ 🌌</div>
         <h1>GAME OVER</h1>
-        <p class="subtitle">That was a juicy run! Clear some space and beat your best score.</p>
+        <p class="subtitle">Your cosmic chain has ended! Clear the orbit, merge smarter and beat your high score.</p>
         <div class="result-row">
           <div class="result-box"><small>YOUR SCORE</small><b id="finalScore">0</b></div>
           <div class="result-box"><small>BEST SCORE</small><b id="finalBest">0</b></div>
@@ -168,14 +156,14 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
 
     <div class="overlay hidden" id="statsOverlay">
       <div class="dialog">
-        <div class="dialog-fruits">🏆 🍉 ⭐</div>
+        <div class="dialog-worlds">🏆 🪐 ⭐</div>
         <h1>YOUR STATS</h1>
-        <p class="subtitle">Your personal fruit-mixing record on this device.</p>
+        <p class="subtitle">Your personal cosmic merge record on this device.</p>
         <div class="stat-grid">
           <div class="stat-tile"><small>GAMES PLAYED</small><b id="statGames">0</b></div>
           <div class="stat-tile"><small>BEST SCORE</small><b id="statBest">0</b></div>
-          <div class="stat-tile"><small>FRUITS MERGED</small><b id="statMerges">0</b></div>
-          <div class="stat-tile"><small>TOP FRUIT</small><b id="statTopFruit">Cherry</b></div>
+          <div class="stat-tile"><small>WORLDS MERGED</small><b id="statMerges">0</b></div>
+          <div class="stat-tile"><small>TOP CELESTIAL BODY</small><b id="statTopWorld">Deimos</b></div>
         </div>
         <button class="secondary-btn" id="soundSettingBtn">🔊 SOUND: ON</button>
         <button class="secondary-btn" id="vibrationBtn">📳 VIBRATION: ON</button>
@@ -185,14 +173,14 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
 
     <div class="overlay hidden" id="howOverlay">
       <div class="dialog">
-        <div class="dialog-fruits">🎯 🍇 🍍</div>
+        <div class="dialog-worlds">🌙 🪐 🌟</div>
         <h1>HOW TO PLAY</h1>
         <ul class="how-list">
           <li><i>1</i><span><b>AIM:</b> Move your finger or mouse left and right.</span></li>
-          <li><i>2</i><span><b>DROP:</b> Release to drop the fruit into the basket.</span></li>
-          <li><i>3</i><span><b>MERGE:</b> Two matching fruits combine into a bigger fruit and score points.</span></li>
+          <li><i>2</i><span><b>DROP:</b> Release to drop the moon or planet into the orbit chamber.</span></li>
+          <li><i>3</i><span><b>MERGE:</b> Two identical celestial bodies merge into the next body in the size chain and award points.</span></li>
           <li><i>4</i><span><b>DON'T TOP OUT:</b> Keep the pile below the dotted danger line.</span></li>
-          <li><i>5</i><span><b>UNDO:</b> Reverse your last drop once per run. Bomb clears a tight cluster; Swap changes your current fruit.</span></li>
+          <li><i>5</i><span><b>UNDO:</b> Reverse your last drop once per run. Gravity Pulse clears a tight cluster; Swap changes your current world.</span></li>
           <li><i>✦</i><span><b>MODES:</b> Daily gives the same sequence for the day, Zen removes the danger line, Time Attack is 120 seconds, and Precision ends after 35 drops.</span></li>
         </ul>
         <button class="primary-btn" id="howPlayBtn">GOT IT — PLAY!</button>
@@ -202,19 +190,19 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
 
   <section class="footer-controls" aria-label="Power-ups">
     <div class="power-group">
-      <button class="power-btn" id="bombBtn" aria-label="Use bomb power-up">
-        <span class="power-icon">💣</span><span class="power-copy"><b>BOMB</b><small id="bombCount">2 LEFT</small></span>
+      <button class="power-btn" id="bombBtn" aria-label="Use gravity pulse power-up">
+        <span class="power-icon">☄️</span><span class="power-copy"><b>PULSE</b><small id="bombCount">2 LEFT</small></span>
       </button>
       <button class="power-btn" id="undoBtn" aria-label="Undo last drop">
         <span class="power-icon">↶</span><span class="power-copy"><b>UNDO</b><small id="undoCount">1 LEFT</small></span>
       </button>
-      <button class="power-btn" id="swapBtn" aria-label="Swap current fruit">
+      <button class="power-btn" id="swapBtn" aria-label="Swap current celestial body">
         <span class="power-icon">🔄</span><span class="power-copy"><b>SWAP</b><small id="swapCount">3 LEFT</small></span>
       </button>
     </div>
     <div class="tip"><span>👆</span>MOVE &amp; RELEASE<br>TO DROP</div>
   </section>
-  <footer class="tiny-footer">GAMERKie ORIGINAL · PLAY MORE. EXPLORE MORE.</footer>
+  <footer class="tiny-footer">GAMERKie ORIGINAL · EXPLORE THE COSMOS · MERGE THE UNIVERSE</footer>
 </main>
 
 <script>
@@ -227,24 +215,36 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
   const scoreEl = $('scoreValue');
   const bestEl = $('bestValue');
-  const nextEl = $('nextFruit');
+  const nextEl = $('nextWorld');
   const comboToast = $('comboToast');
   const overlays = {
     home: $('homeOverlay'), pause: $('pauseOverlay'), over: $('overOverlay'), how: $('howOverlay'), stats: $('statsOverlay')
   };
 
-  const FRUITS = [
-    { name: 'Cherry', emoji: '🍒', radius: 12, points: 2 },
-    { name: 'Blueberry', emoji: '🫐', radius: 16, points: 4 },
-    { name: 'Lemon', emoji: '🍋', radius: 20, points: 8 },
-    { name: 'Green Apple', emoji: '🍏', radius: 25, points: 16 },
-    { name: 'Strawberry', emoji: '🍓', radius: 30, points: 32 },
-    { name: 'Orange', emoji: '🍊', radius: 35, points: 64 },
-    { name: 'Peach', emoji: '🍑', radius: 42, points: 128 },
-    { name: 'Dragon Fruit', emoji: '🌺', radius: 50, points: 256 },
-    { name: 'Coconut', emoji: '🥥', radius: 56, points: 512 },
-    { name: 'Pineapple', emoji: '🍍', radius: 61, points: 1024 },
-    { name: 'Watermelon', emoji: '🍉', radius: 68, points: 2048 }
+  const CELESTIAL_BODIES = [
+    { name: 'Aegaeon', kind: 'moonlet', diameterKm: 0.66, radius: 12, points: 2, colors: ['#e6f4ff','#9dbbd4','#4f6e91'] },
+    { name: 'Anthe', kind: 'moonlet', diameterKm: 2.0, radius: 14, points: 4, colors: ['#fff1de','#d6bca8','#926f78'] },
+    { name: 'Methone', kind: 'moonlet', diameterKm: 2.9, radius: 16, points: 8, colors: ['#f2e5d1','#c8bba7','#817a77'] },
+    { name: 'Pallene', kind: 'moonlet', diameterKm: 4.5, radius: 18, points: 16, colors: ['#f3f0e8','#b8c5d6','#667f9f'] },
+    { name: 'Deimos', kind: 'moon', diameterKm: 12.4, radius: 21, points: 32, colors: ['#e6bca6','#ad8377','#694d50'] },
+    { name: 'Phobos', kind: 'moon', diameterKm: 22.2, radius: 24, points: 64, colors: ['#dca69b','#986866','#4b3e4f'] },
+    { name: 'Mimas', kind: 'moon', diameterKm: 397, radius: 27, points: 128, colors: ['#e3e9f1','#acb8cc','#5e718c'] },
+    { name: 'Enceladus', kind: 'moon', diameterKm: 504, radius: 30, points: 256, colors: ['#ffffff','#c8f0fa','#69a7c2'] },
+    { name: 'Ceres', kind: 'dwarf planet', diameterKm: 939, radius: 33, points: 512, colors: ['#c7c5be','#999b9d','#5d6269'] },
+    { name: 'Pluto', kind: 'dwarf planet', diameterKm: 2377, radius: 36, points: 1024, colors: ['#f0c9a4','#c78967','#805349'] },
+    { name: 'Europa', kind: 'moon', diameterKm: 3122, radius: 39, points: 2048, colors: ['#fff0cf','#d4b58d','#93785f'] },
+    { name: 'Earth Moon', kind: 'moon', diameterKm: 3475, radius: 42, points: 4096, colors: ['#d8d9d7','#9fa5ae','#5a6475'] },
+    { name: 'Io', kind: 'moon', diameterKm: 3643, radius: 45, points: 8192, colors: ['#fff1a3','#e6b84d','#a85c32'] },
+    { name: 'Mercury', kind: 'planet', diameterKm: 4879, radius: 48, points: 16384, colors: ['#cbc7c1','#8e8d8d','#4f525c'] },
+    { name: 'Titan', kind: 'moon', diameterKm: 5150, radius: 51, points: 32768, colors: ['#ffd17b','#d99538','#96542d'] },
+    { name: 'Ganymede', kind: 'moon', diameterKm: 5268, radius: 54, points: 65536, colors: ['#d3c2a8','#a08c79','#5e6470'] },
+    { name: 'Mars', kind: 'planet', diameterKm: 6779, radius: 57, points: 131072, colors: ['#ffb17c','#ca6045','#713b3b'] },
+    { name: 'Venus', kind: 'planet', diameterKm: 12104, radius: 61, points: 262144, colors: ['#ffe1a0','#d7a65d','#95613c'] },
+    { name: 'Earth', kind: 'planet', diameterKm: 12742, radius: 65, points: 524288, colors: ['#8ee4ff','#2478d0','#123d83'] },
+    { name: 'Neptune', kind: 'planet', diameterKm: 49244, radius: 69, points: 1048576, colors: ['#83c4ff','#286bd2','#102d8d'] },
+    { name: 'Uranus', kind: 'planet', diameterKm: 50724, radius: 73, points: 2097152, colors: ['#b2f5f2','#65c5d4','#287eaa'] },
+    { name: 'Saturn', kind: 'planet', diameterKm: 116460, radius: 78, points: 4194304, colors: ['#ffe7aa','#caa66e','#8a6544'] },
+    { name: 'Jupiter', kind: 'planet', diameterKm: 139820, radius: 83, points: 8388608, colors: ['#ffe0b0','#c8875c','#774b3e'] }
   ];
 
   const CONFIG = {
@@ -301,19 +301,19 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   let currentTime = 0;
   let lastDropAt = -10;
   let lastFrameStats = { steps: 0, bodies: 0 };
-  const SAVE_KEY = 'fruitMerge2Save';
-  const STATS_KEY = 'fruitMerge2Stats';
+  const SAVE_KEY = 'solarMergeSave';
+  const STATS_KEY = 'solarMergeStats';
   let autosaveClock = 0;
   let modeHudClock = 0;
   let stats = readStats();
-  let vibrationOn = readPreference('fruitMerge2Vibration', true);
+  let vibrationOn = readPreference('solarMergeVibration', true);
 
   function readBest() {
-    try { return Math.max(0, Number(localStorage.getItem('fruitMerge2Best')) || 0); }
+    try { return Math.max(0, Number(localStorage.getItem('solarMergeBest')) || 0); }
     catch (_) { return 0; }
   }
   function saveBest() {
-    try { localStorage.setItem('fruitMerge2Best', String(best)); } catch (_) { /* storage can be unavailable */ }
+    try { localStorage.setItem('solarMergeBest', String(best)); } catch (_) { /* storage can be unavailable */ }
   }
   function readPreference(key, fallback) {
     try { const value = localStorage.getItem(key); return value === null ? fallback : value === 'true'; }
@@ -328,7 +328,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
         gamesPlayed: Math.max(0, Number(value.gamesPlayed) || 0),
         gamesCompleted: Math.max(0, Number(value.gamesCompleted) || 0),
         totalMerges: Math.max(0, Number(value.totalMerges) || 0),
-        topLevel: clamp(Math.floor(Number(value.topLevel) || 0), 0, FRUITS.length - 1),
+        topLevel: clamp(Math.floor(Number(value.topLevel) || 0), 0, CELESTIAL_BODIES.length - 1),
         bestCombo: Math.max(0, Number(value.bestCombo) || 0)
       };
     } catch (_) { return empty; }
@@ -340,7 +340,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     $('statGames').textContent = formatNumber(stats.gamesPlayed);
     $('statBest').textContent = formatNumber(best);
     $('statMerges').textContent = formatNumber(stats.totalMerges);
-    $('statTopFruit').textContent = FRUITS[stats.topLevel].name;
+    $('statTopWorld').textContent = CELESTIAL_BODIES[stats.topLevel].name;
   }
   function updatePreferenceButtons() {
     $('soundSettingBtn').textContent = `${soundOn ? '🔊' : '🔇'} SOUND: ${soundOn ? 'ON' : 'OFF'}`;
@@ -351,7 +351,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   function readSavedRun() {
     try {
       const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
-      if (!saved || ![1,2].includes(saved.version) || !Array.isArray(saved.bodies) || saved.bodies.length > CONFIG.maxBodies) return null;
+      if (!saved || ![3].includes(saved.version) || !Array.isArray(saved.bodies) || saved.bodies.length > CONFIG.maxBodies) return null;
       return saved;
     } catch (_) { return null; }
   }
@@ -366,7 +366,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   function saveRun() {
     if (state !== 'playing' && state !== 'paused') return;
     const snapshot = {
-      version: 2, score, best, bombs, swaps, currentLevel, nextLevel, afterNextLevel,
+      version: 3, score, best, bombs, swaps, currentLevel, nextLevel, afterNextLevel,
       gameMode, dropCount, modeTimer, undoUsed, undoSnapshot, reviveUsed, completedThisRun,
       dailyKey, dailyCursor, elapsed, dangerTime, combo, lastMergeAt, idCounter,
       bodies: bodies.map(body => ({ id: body.id, x: body.x, y: body.y, vx: body.vx, vy: body.vy, level: body.level, age: body.age, angle: body.angle || 0, angularVelocity: body.angularVelocity || 0, squashX: body.squashX || 1, squashY: body.squashY || 1 }))
@@ -382,9 +382,9 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     best = Math.max(readBest(), validNumber(saved.best));
     bombs = clamp(Math.floor(validNumber(saved.bombs)), 0, 9);
     swaps = clamp(Math.floor(validNumber(saved.swaps)), 0, 9);
-    currentLevel = clamp(Math.floor(validNumber(saved.currentLevel)), 0, FRUITS.length - 1);
-    nextLevel = clamp(Math.floor(validNumber(saved.nextLevel)), 0, FRUITS.length - 1);
-    afterNextLevel = clamp(Math.floor(validNumber(saved.afterNextLevel, nextLevel)), 0, FRUITS.length - 1);
+    currentLevel = clamp(Math.floor(validNumber(saved.currentLevel)), 0, CELESTIAL_BODIES.length - 1);
+    nextLevel = clamp(Math.floor(validNumber(saved.nextLevel)), 0, CELESTIAL_BODIES.length - 1);
+    afterNextLevel = clamp(Math.floor(validNumber(saved.afterNextLevel, nextLevel)), 0, CELESTIAL_BODIES.length - 1);
     gameMode = ['classic','daily','zen','time','precision'].includes(saved.gameMode) ? saved.gameMode : 'classic';
     dailyKey = gameMode === 'daily' ? String(saved.dailyKey || new Date().toISOString().slice(0,10).replace(/-/g,'')) : '';
     if (gameMode === 'daily') { buildDailyDeck(dailyKey); dailyCursor = clamp(Math.floor(validNumber(saved.dailyCursor)), 0, dailyDeck.length); }
@@ -400,8 +400,8 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     combo = Math.max(0, Math.floor(validNumber(saved.combo)));
     lastMergeAt = validNumber(saved.lastMergeAt, -10);
     bodies = saved.bodies.map((item, index) => {
-      const level = clamp(Math.floor(validNumber(item.level)), 0, FRUITS.length - 1);
-      const radius = fruitRadius(level);
+      const level = clamp(Math.floor(validNumber(item.level)), 0, CELESTIAL_BODIES.length - 1);
+      const radius = worldRadius(level);
       return {
         id: Math.max(1, Math.floor(validNumber(item.id, index + 1))),
         x: clamp(validNumber(item.x, width / 2), radius + 7, width - radius - 7),
@@ -421,13 +421,13 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
   function randomUnit() { return Math.random(); }
   function randomInt(max) { return Math.floor(randomUnit() * max); }
-  function fruitRadius(level) { return FRUITS[clamp(level, 0, FRUITS.length - 1)].radius; }
-  function fruitEmoji(level) { return FRUITS[clamp(level, 0, FRUITS.length - 1)].emoji; }
+  function worldRadius(level) { return CELESTIAL_BODIES[clamp(level, 0, CELESTIAL_BODIES.length - 1)].radius; }
+  function worldEmoji(level) { return level >= CELESTIAL_BODIES.length - 1 ? '✦' : '✧'; }
 
   function updateHud() {
     scoreEl.textContent = formatNumber(score);
     bestEl.textContent = formatNumber(best);
-    paintPreviewFruit(nextEl, nextLevel, 25);
+    paintPreviewBody(nextEl, nextLevel, 25);
     $('bombCount').textContent = `${bombs} LEFT`;
     $('swapCount').textContent = `${swaps} LEFT`;
     $('undoCount').textContent = undoUsed || !undoSnapshot ? 'USED' : '1 LEFT';
@@ -438,9 +438,9 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     const modeNames = {classic:'CLASSIC', daily:'DAILY CHALLENGE', zen:'ZEN MODE', time:'TIME ATTACK', precision:'PRECISION 35'};
     const modeStatus = gameMode === 'time' ? ` · ${Math.ceil(modeTimer)}s` : gameMode === 'precision' ? ` · ${Math.min(35,dropCount)}/35 DROPS` : '';
     $('modeLabel').textContent = `${modeNames[gameMode] || 'CLASSIC'}${modeStatus} · DROP • MERGE • GROW`;
-    paintPreviewFruit($('nextFruit'), nextLevel, 25);
-    paintPreviewFruit($('afterFruit'), afterNextLevel, 22);
-    document.querySelectorAll('.evolution-fruit[data-level]').forEach(node => {
+    paintPreviewBody($('nextWorld'), nextLevel, 25);
+    paintPreviewBody($('afterWorld'), afterNextLevel, 22);
+    document.querySelectorAll('.evolution-world[data-level]').forEach(node => {
       node.classList.toggle('is-current', Number(node.dataset.level) === currentLevel);
     });
   }
@@ -476,7 +476,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
       oscillator.start(now); oscillator.stop(now + duration + 0.01);
     } catch (_) { /* audio is optional */ }
   }
-  function playDropSound() { tone(205, 0.055, 'triangle', 0.025, 125); }
+  function playDropSound() { tone(175, 0.07, 'sine', 0.028, 88); }
   function playMergeSound(level) {
     const base = 330 + Math.min(level, 8) * 42;
     tone(base, 0.10, 'sine', 0.045, base * 1.55);
@@ -497,7 +497,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
       bodies = bodies.filter(body => !ids.has(body.id));
     }
     reviveUsed = true; dangerTime = 0; state = 'playing'; dropCooldown = .35; bombMode = false;
-    hideOverlays(); updateHud(); saveRun(); showCombo('ONE MORE CHANCE!');
+    hideOverlays(); updateHud(); saveRun(); showCombo('ONE MORE ORBIT!');
     tone(520, .12, 'sine', .03, 840);
     if (vibrationOn && navigator.vibrate) { try { navigator.vibrate([20, 35, 20]); } catch (_) {} }
     lastFrame = 0;
@@ -505,9 +505,16 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   }
 
   function newBody(x, y, level, vx = 0, vy = 0) {
-    const radius = fruitRadius(level);
+    const radius = worldRadius(level);
     return { id: idCounter++, x, y, vx, vy, radius, level, mass: radius * radius, age: 0,
       angle: (randomUnit() - .5) * .12, angularVelocity: (randomUnit() - .5) * .7, squashX: 1, squashY: 1, sleeping: false };
+  }
+  function weightedLevel(unlock, random = Math.random) {
+    const weights = [];
+    for (let i = 0; i <= unlock; i++) weights.push(Math.max(5, (unlock + 2 - i) * 7));
+    let pick = random() * weights.reduce((sum, value) => sum + value, 0);
+    for (let i = 0; i < weights.length; i++) { pick -= weights[i]; if (pick <= 0) return i; }
+    return 0;
   }
   function buildDailyDeck(key) {
     dailyKey = String(key || new Date().toISOString().slice(0,10).replace(/-/g,''));
@@ -515,29 +522,22 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     const nextRandom = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
     dailyDeck = new Array(600);
     for (let i = 0; i < dailyDeck.length; i++) {
-      const unlock = i > 180 ? 5 : i > 105 ? 4 : i > 45 ? 3 : 2;
-      const weights = unlock >= 5 ? [25,24,19,14,10,8] : unlock === 4 ? [34,27,19,12,8] : unlock === 3 ? [39,31,21,9] : [47,34,19];
-      let pick = nextRandom() * weights.reduce((sum, value) => sum + value, 0);
-      let level = 0;
-      for (let j = 0; j < weights.length; j++) { pick -= weights[j]; if (pick <= 0) { level = j; break; } }
-      dailyDeck[i] = level;
+      const unlock = i > 500 ? 22 : i > 400 ? 19 : i > 300 ? 15 : i > 210 ? 11 : i > 120 ? 8 : i > 50 ? 5 : 2;
+      dailyDeck[i] = weightedLevel(unlock, nextRandom);
     }
     dailyCursor = 0;
   }
   function randomStartLevel() {
     if (gameMode === 'daily' && dailyDeck.length) return dailyDeck[Math.min(dailyCursor++, dailyDeck.length - 1)];
-    const unlock = score > 1500 ? 5 : score > 700 ? 4 : score > 250 ? 3 : 2;
-    const weights = unlock >= 5 ? [25, 24, 19, 14, 10, 8] : unlock === 4 ? [34, 27, 19, 12, 8] : unlock === 3 ? [39, 31, 21, 9] : [47, 34, 19];
-    let pick = randomUnit() * weights.reduce((sum, value) => sum + value, 0);
-    for (let i = 0; i < weights.length; i++) { pick -= weights[i]; if (pick <= 0) return i; }
-    return 0;
+    const unlock = score > 2500000 ? 22 : score > 700000 ? 19 : score > 180000 ? 16 : score > 45000 ? 13 : score > 10000 ? 10 : score > 2500 ? 7 : score > 500 ? 5 : 2;
+    return weightedLevel(unlock, randomUnit);
   }
-  function createFreshFruit() {
+  function createFreshPreview() {
     currentLevel = nextLevel;
     nextLevel = afterNextLevel;
     afterNextLevel = randomStartLevel();
-    paintPreviewFruit(nextEl, nextLevel, 25);
-    paintPreviewFruit($('afterFruit'), afterNextLevel, 22);
+    paintPreviewBody(nextEl, nextLevel, 25);
+    paintPreviewBody($('afterWorld'), afterNextLevel, 22);
   }
   function resetGame() {
     bodies = []; particles = []; score = 0; bombs = 2; swaps = 3; combo = 0;
@@ -545,7 +545,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     bombMode = false; pointerDown = false; idCounter = 1; lastDropAt = -10; undoSnapshot = null; undoUsed = false; reviveUsed = false; completedThisRun = false;
     if (gameMode === 'daily') buildDailyDeck(new Date().toISOString().slice(0, 10).replace(/-/g, ''));
     else { dailyDeck = []; dailyCursor = 0; dailyKey = ''; }
-    nextLevel = 0; afterNextLevel = randomStartLevel(); createFreshFruit();
+    nextLevel = 0; afterNextLevel = randomStartLevel(); createFreshPreview();
     pointerX = width / 2;
     updateHud();
   }
@@ -603,15 +603,15 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     pointerX = clamp(pointerX * (width / Math.max(oldWidth, 1)), 20, width - 20);
   }
 
-  function spawnFruit() {
+  function dropCelestialBody() {
     if (state !== 'playing' || dropCooldown > 0 || bodies.length >= CONFIG.maxBodies) return false;
-    const radius = fruitRadius(currentLevel);
+    const radius = worldRadius(currentLevel);
     const x = clamp(pointerX, radius + 9, width - radius - 9);
     const y = 56 + radius * 0.18;
     // Prevent an impossible spawn when the pile reaches the release zone.
     const blocked = bodies.some(body => Math.hypot(body.x - x, body.y - y) < body.radius + radius + 1);
     if (blocked) {
-      // The player can still release at another position; do not consume the fruit.
+      // The player can still release at another position; do not consume the world.
       return false;
     }
     undoSnapshot = {
@@ -620,7 +620,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     };
     bodies.push(newBody(x, y, currentLevel, 0, 75));
     dropCount++;
-    createFreshFruit(); dropCooldown = 0.34; lastDropAt = elapsed;
+    createFreshPreview(); dropCooldown = 0.34; lastDropAt = elapsed;
     playDropSound();
     if (vibrationOn && navigator.vibrate) { try { navigator.vibrate(8); } catch (_) {} }
     updateHud(); saveRun();
@@ -639,14 +639,14 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     return true;
   }
 
-  function swapFruit() {
+  function swapCelestialBody() {
     if (state !== 'playing' || swaps <= 0 || dropCooldown > 0) return;
     const old = currentLevel; currentLevel = nextLevel; nextLevel = old;
     swaps--; bombMode = false; tone(520, 0.09, 'sine', 0.025, 780); updateHud(); saveRun();
   }
 
   function makeParticles(x, y, level, amount = 12) {
-    const emoji = fruitEmoji(level);
+    const emoji = worldEmoji(level);
     for (let i = 0; i < amount && particles.length < CONFIG.maxParticles; i++) {
       const angle = Math.random() * Math.PI * 2;
       const speed = 55 + Math.random() * 190;
@@ -688,7 +688,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
             a.vx -= ix / a.mass; a.vy -= iy / a.mass;
             b.vx += ix / b.mass; b.vy += iy / b.mass;
           }
-          // Tangential friction transfers a little energy into rotation, so fruit roll instead of sliding like rigid tiles.
+          // Tangential friction transfers a little energy into rotation, so world roll instead of sliding like rigid tiles.
           const tx = -ny, ty = nx;
           const tangentVelocity = (b.vx - a.vx) * tx + (b.vy - a.vy) * ty - (a.angularVelocity * a.radius + b.angularVelocity * b.radius);
           const inertiaA = Math.max(1, .5 * a.mass * a.radius * a.radius);
@@ -728,30 +728,30 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
       const a = bodies[indexA], b = bodies[indexB];
       if (a.level !== b.level) continue;
       consumed.add(idA); consumed.add(idB);
-      const isWatermelonPair = a.level === FRUITS.length - 1;
-      const newLevel = isWatermelonPair ? a.level : a.level + 1;
+      const isJupiterPair = a.level === CELESTIAL_BODIES.length - 1;
+      const newLevel = isJupiterPair ? a.level : a.level + 1;
       const totalMass = a.mass + b.mass;
       const x = (a.x * a.mass + b.x * b.mass) / totalMass;
       const y = (a.y * a.mass + b.y * b.mass) / totalMass;
-      if (!isWatermelonPair) {
+      if (!isJupiterPair) {
         const newBodyItem = newBody(x, y, newLevel,
           (a.vx + b.vx) * 0.23,
           Math.min(90, (a.vy + b.vy) * 0.16 - 32));
         newBodies.push(newBodyItem);
       }
-      makeParticles(x, y, newLevel, isWatermelonPair ? 42 : 10 + newLevel);
+      makeParticles(x, y, newLevel, isJupiterPair ? 42 : 10 + newLevel);
       const now = elapsed;
       combo = now - lastMergeAt < 2.35 ? combo + 1 : 1;
       lastMergeAt = now;
-      const base = isWatermelonPair ? 8192 : FRUITS[newLevel].points;
+      const base = isJupiterPair ? CELESTIAL_BODIES[newLevel].points * 2 : CELESTIAL_BODIES[newLevel].points;
       score += base + Math.max(0, combo - 1) * 5;
       mergedCount++;
       stats.topLevel = Math.max(stats.topLevel, newLevel);
       stats.bestCombo = Math.max(stats.bestCombo, combo);
       playMergeSound(newLevel);
-      if (isWatermelonPair) showCombo('MEGA WATERMELON!');
+      if (isJupiterPair) showCombo('JUPITER COLLAPSE!');
       else if (combo >= 2) showCombo(`${combo}× COMBO!`);
-      else if (newLevel >= 6) showCombo(`${FRUITS[newLevel].name.toUpperCase()}!`);
+      else if (newLevel >= 6) showCombo(`${CELESTIAL_BODIES[newLevel].name.toUpperCase()}!`);
     }
     if (consumed.size) {
       bodies = bodies.filter(body => !consumed.has(body.id));
@@ -761,7 +761,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
       updateHud(); saveRun();
     }
     if (mergedCount > 0) {
-      // Merging the two top-tier fruits creates a celebratory top-tier burst.
+      // Merging two Jupiters creates a celebratory cosmic burst.
       if (vibrationOn && navigator.vibrate) { try { navigator.vibrate(mergedCount > 1 ? [12, 25, 18] : 12); } catch (_) {} }
     }
   }
@@ -789,7 +789,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     const removedSet = new Set(removed);
     for (const body of bodies) if (removedSet.has(body.id)) makeParticles(body.x, body.y, body.level, 5);
     bodies = bodies.filter(body => !removedSet.has(body.id));
-    bombs--; bombMode = false; playBombSound(); showCombo('BOOM!'); updateHud(); saveRun();
+    bombs--; bombMode = false; playBombSound(); showCombo('GRAVITY PULSE!'); updateHud(); saveRun();
     return true;
   }
 
@@ -847,181 +847,162 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   }
 
   function drawBackground() {
-    const gradient = ctx.createLinearGradient(0, 0, 0, height);
-    gradient.addColorStop(0, '#c8f3ff'); gradient.addColorStop(.55, '#a9e9ff'); gradient.addColorStop(1, '#67cbfa');
-    ctx.fillStyle = gradient; ctx.fillRect(0, 0, width, height);
-    // Soft cloud puffs behind the fruit pile.
-    const cloud = (x, y, scale, alpha) => {
-      ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(x, y, 19 * scale, 0, Math.PI * 2);
-      ctx.arc(x + 20 * scale, y - 8 * scale, 24 * scale, 0, Math.PI * 2);
-      ctx.arc(x + 42 * scale, y, 18 * scale, 0, Math.PI * 2);
-      ctx.fill(); ctx.restore();
-    };
-    cloud(width * .05, height * .2, .72, .35); cloud(width * .77, height * .32, .84, .26);
-    const glow = ctx.createRadialGradient(width * .5, 0, 4, width * .5, 20, width * .76);
-    glow.addColorStop(0, 'rgba(255,255,255,.38)'); glow.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = glow; ctx.fillRect(0, 0, width, height * .55);
-    // Glass basket sides and base.
+    const g = ctx.createLinearGradient(0, 0, 0, height);
+    g.addColorStop(0, '#111d43'); g.addColorStop(.5, '#0b1534'); g.addColorStop(1, '#060b20');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, width, height);
+    // Deterministic starfield: no per-frame random allocations or network assets.
+    for (let i = 0; i < 74; i++) {
+      const x = ((i * 97.31) % width), y = ((i * 53.77) % height);
+      const r = .45 + (i % 4) * .22;
+      ctx.globalAlpha = .25 + ((i * 7) % 10) / 18;
+      ctx.fillStyle = i % 7 === 0 ? '#8ceaff' : '#ffffff';
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    const nebula = ctx.createRadialGradient(width * .48, height * .34, 8, width * .48, height * .34, width * .72);
+    nebula.addColorStop(0, 'rgba(65,97,188,.23)'); nebula.addColorStop(1, 'rgba(20,37,92,0)');
+    ctx.fillStyle = nebula; ctx.fillRect(0, 0, width, height);
+    // Transparent orbital chamber walls and base.
     ctx.save();
     const rail = ctx.createLinearGradient(0, 0, width, 0);
-    rail.addColorStop(0, 'rgba(255,255,255,.18)'); rail.addColorStop(.5, 'rgba(255,255,255,.66)'); rail.addColorStop(1, 'rgba(255,255,255,.18)');
+    rail.addColorStop(0, 'rgba(130,188,255,.20)'); rail.addColorStop(.5, 'rgba(210,232,255,.52)'); rail.addColorStop(1, 'rgba(130,188,255,.20)');
     ctx.fillStyle = rail; ctx.fillRect(4, 0, 3, height); ctx.fillRect(width - 7, 0, 3, height);
-    ctx.fillStyle = 'rgba(255,255,255,.46)'; ctx.fillRect(5, height - 7, width - 10, 3);
-    ctx.strokeStyle = 'rgba(255,255,255,.34)'; ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(132,190,255,.28)'; ctx.fillRect(5, height - 7, width - 10, 3);
+    ctx.strokeStyle = 'rgba(172,207,255,.22)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(10, height); ctx.moveTo(width - 10, 0); ctx.lineTo(width - 10, height); ctx.stroke();
     ctx.restore();
   }
 
-  function drawFruit(body, targetContext = ctx) {
-    const paint = targetContext;
-    const { x, y, radius: r, level } = body;
-    const palettes = [
-      ['#ff8c91','#ef3f58','#a91c3a'], // cherry
-      ['#8ed5ff','#397acb','#1d3f8b'], // blueberry
-      ['#fff18a','#ffc629','#d98c11'], // lemon
-      ['#c5f66b','#65c638','#318b2c'], // green apple
-      ['#ff9aad','#f02f62','#a5113f'], // strawberry
-      ['#ffe07c','#ff9e18','#d96508'], // orange
-      ['#ffc0cb','#ff7c9a','#d83d75'], // peach
-      ['#ff86b9','#ed3b82','#a71855'], // dragon fruit
-      ['#bd7d4c','#754024','#452316'], // coconut
-      ['#ffe16b','#f4a928','#ba6d12'], // pineapple
-      ['#8ee66a','#24a64e','#08713c']  // watermelon
-    ];
-    const pal = palettes[level] || palettes[0];
+  function drawCelestialBody(body, targetContext = ctx) {
+    const p = targetContext, { x, y, radius: r, level } = body;
+    const item = CELESTIAL_BODIES[clamp(level, 0, CELESTIAL_BODIES.length - 1)];
     const angle = Number.isFinite(body.angle) ? body.angle : 0;
-    paint.save();
-    paint.translate(x, y);
-    paint.rotate(angle);
-    paint.scale(body.squashX || 1, body.squashY || 1);
-    paint.shadowColor = 'rgba(35,55,102,.24)';
-    paint.shadowBlur = Math.max(3, r * .19);
-    paint.shadowOffsetY = Math.max(1.5, r * .11);
-
-    // Fruit-specific silhouettes, all drawn locally as original vector art.
-    paint.beginPath();
-    if (level === 2) { // lemon: tapered ends
-      paint.moveTo(-r * .98, 0);
-      paint.quadraticCurveTo(-r * .45, -r * .82, 0, -r * .72);
-      paint.quadraticCurveTo(r * .48, -r * .82, r * .98, 0);
-      paint.quadraticCurveTo(r * .46, r * .82, 0, r * .72);
-      paint.quadraticCurveTo(-r * .48, r * .82, -r * .98, 0);
-    } else if (level === 3 || level === 6) { // apple / peach lobes
-      const pinch = level === 3 ? .16 : .08;
-      paint.moveTo(0, -r * .8);
-      paint.bezierCurveTo(-r * .58, -r * 1.08, -r * 1.06, -r * .55, -r * .94, r * .12);
-      paint.bezierCurveTo(-r * .86, r * .84, -r * .24, r * .99, 0, r * (1-pinch));
-      paint.bezierCurveTo(r * .24, r * .99, r * .86, r * .84, r * .94, r * .12);
-      paint.bezierCurveTo(r * 1.06, -r * .55, r * .58, -r * 1.08, 0, -r * .8);
-    } else if (level === 4) { // strawberry
-      paint.moveTo(0, -r * .84);
-      paint.bezierCurveTo(r * .92, -r * .94, r * 1.05, -r * .18, 0, r);
-      paint.bezierCurveTo(-r * 1.05, -r * .18, -r * .92, -r * .94, 0, -r * .84);
-    } else if (level === 7) { // dragon fruit body
-      paint.ellipse(0, 0, r * .88, r * .9, -.12, 0, Math.PI * 2);
-    } else if (level === 8) { // coconut
-      paint.ellipse(0, 0, r * .82, r, -.18, 0, Math.PI * 2);
-    } else if (level === 9) { // pineapple
-      paint.ellipse(0, r * .08, r * .78, r * .9, 0, 0, Math.PI * 2);
-    } else if (level === 0) { // twin cherries as one physics body
-      paint.arc(-r * .28, r * .08, r * .66, 0, Math.PI * 2);
-      paint.arc(r * .34, r * .11, r * .65, 0, Math.PI * 2);
-    } else {
-      paint.arc(0, 0, r * .93, 0, Math.PI * 2);
+    p.save(); p.translate(x, y); p.rotate(angle); // Celestial bodies stay rigid; impact deformation is disabled.
+    // Saturn and Uranus have their rings behind the globe.
+    if (item.name === 'Saturn' || item.name === 'Uranus') {
+      p.save(); p.rotate(item.name === 'Saturn' ? -.18 : .25);
+      p.beginPath(); p.ellipse(0, 0, r * 1.48, r * .36, 0, 0, Math.PI * 2);
+      p.strokeStyle = item.name === 'Saturn' ? 'rgba(231,205,151,.95)' : 'rgba(140,218,232,.55)'; p.lineWidth = Math.max(3, r * .22); p.stroke();
+      p.beginPath(); p.ellipse(0, 0, r * 1.28, r * .27, 0, 0, Math.PI * 2);
+      p.strokeStyle = 'rgba(77,67,82,.48)'; p.lineWidth = Math.max(1.2, r * .055); p.stroke();
+      p.restore();
     }
-    const grad = paint.createRadialGradient(-r * .34, -r * .4, r * .04, 0, 0, r * 1.2);
-    grad.addColorStop(0, pal[0]); grad.addColorStop(.68, pal[1]); grad.addColorStop(1, pal[2]);
-    paint.fillStyle = grad; paint.fill();
-    paint.shadowColor = 'transparent'; paint.shadowBlur = 0; paint.shadowOffsetY = 0;
-    paint.lineWidth = Math.max(1.7, r * .065);
-    paint.strokeStyle = '#54314b'; paint.stroke();
-
-    // Tactile fruit details and recognisable silhouettes.
-    if (level === 1) { // blueberry crown
-      paint.fillStyle = '#234b9d'; paint.beginPath();
-      for (let i=0;i<7;i++){const a=-Math.PI/2+i*Math.PI*2/7;const rr=r*.2;paint.lineTo(Math.cos(a)*rr, -r*.78+Math.sin(a)*rr);}
-      paint.closePath(); paint.fill();
-      paint.beginPath(); paint.arc(0,-r*.77,r*.12,0,Math.PI*2); paint.fillStyle='#497acb'; paint.fill();
-    }
-    if (level === 4) { // strawberry seeds
-      paint.fillStyle = 'rgba(255,235,151,.92)';
-      for (const [sx,sy] of [[-.43,-.38],[0,-.48],[.42,-.34],[-.48,.02],[-.18,.08],[.2,.05],[.47,.12],[-.29,.42],[.12,.43]]) {
-        paint.save(); paint.translate(sx*r,sy*r); paint.rotate(-.2); paint.ellipse(0,0,Math.max(1,r*.035),Math.max(1.5,r*.065),0,0,Math.PI*2); paint.fill(); paint.restore();
+    p.shadowColor = 'rgba(0,0,0,.55)'; p.shadowBlur = Math.max(3, r * .22); p.shadowOffsetY = Math.max(1.5, r * .10);
+    p.beginPath(); if (['Aegaeon','Anthe','Methone','Pallene','Deimos','Phobos'].includes(item.name)) p.ellipse(0,0,r*.98,r*(item.name==='Aegaeon'?.72:item.name==='Phobos'?.78:item.name==='Anthe'?.82:.86),-.18,0,Math.PI*2); else p.arc(0, 0, r * .94, 0, Math.PI * 2);
+    const grad = p.createRadialGradient(-r * .36, -r * .42, r * .04, 0, 0, r * 1.2);
+    grad.addColorStop(0, item.colors[0]); grad.addColorStop(.66, item.colors[1]); grad.addColorStop(1, item.colors[2]);
+    p.fillStyle = grad; p.fill(); p.shadowColor = 'transparent'; p.shadowBlur = 0; p.shadowOffsetY = 0;
+    p.lineWidth = Math.max(1.2, r * .045); p.strokeStyle = 'rgba(9,16,42,.75)'; p.stroke();
+    p.save(); p.beginPath(); p.arc(0, 0, r * .91, 0, Math.PI * 2); p.clip();
+    // Distinctive surface art for selected moons, dwarf planets and planets.
+    const crater = (cx, cy, cr, alpha=.45) => { p.fillStyle=`rgba(28,34,49,${alpha})`; p.beginPath(); p.arc(cx*r,cy*r,cr*r,0,Math.PI*2); p.fill(); p.strokeStyle=`rgba(255,255,255,${alpha*.45})`; p.lineWidth=Math.max(.7,r*.035); p.beginPath(); p.arc(cx*r,cy*r,cr*r*.78,.25,Math.PI*1.35); p.stroke(); };
+    if (['Aegaeon','Anthe','Methone','Pallene','Deimos','Phobos','Mimas','Ceres','Earth Moon','Mercury','Ganymede'].includes(item.name)) {
+      const craters = item.name==='Mimas' ? [[.04,.02,.52],[-.48,-.4,.13],[.48,.38,.12]] :
+        item.name==='Aegaeon' ? [[-.32,-.18,.17],[.30,.20,.19],[.02,.42,.11]] :
+        item.name==='Anthe' ? [[-.34,-.28,.18],[.31,-.10,.13],[-.08,.35,.16]] :
+        item.name==='Methone' ? [[-.24,-.15,.20],[.30,.24,.17],[-.35,.30,.10]] :
+        item.name==='Pallene' ? [[-.38,-.22,.14],[.22,-.28,.18],[.32,.34,.16],[-.12,.35,.10]] :
+        [[-.42,-.32,.15],[.35,-.42,.10],[.38,.25,.18],[-.22,.43,.09],[.04,-.02,.08]];
+      craters.forEach(c=>crater(...c, item.name==='Mimas'?.60:.33));
+      if (['Aegaeon','Anthe','Methone','Pallene','Deimos','Phobos'].includes(item.name)) {
+        p.strokeStyle='rgba(47,43,55,.28)'; p.lineWidth=Math.max(.8,r*.045);
+        p.beginPath(); p.arc(-r*.08,r*.03,r*.72,-2.25,.65); p.stroke();
       }
+      if (item.name==='Mimas') { p.strokeStyle='rgba(248,248,255,.8)'; p.lineWidth=Math.max(1,r*.07); p.beginPath(); p.arc(r*.04,r*.02,r*.51,0,Math.PI*2); p.stroke(); }
     }
-    if (level === 7) { // vivid green dragon-fruit scales around pink body
-      paint.fillStyle = '#55cb57'; paint.strokeStyle = '#238b43'; paint.lineWidth = Math.max(1,r*.035);
-      for (let i=0;i<8;i++) {
-        const a=-Math.PI/2+i*Math.PI/4; const sx=Math.cos(a)*r*.68, sy=Math.sin(a)*r*.68;
-        paint.save(); paint.translate(sx,sy); paint.rotate(a+.7); paint.beginPath();
-        paint.moveTo(-r*.11,-r*.06); paint.quadraticCurveTo(-r*.03,-r*.38,r*.19,-r*.34);
-        paint.quadraticCurveTo(r*.13,-r*.12,r*.09,r*.08); paint.closePath(); paint.fill(); paint.stroke(); paint.restore();
-      }
+    if (item.name === 'Enceladus') { // bright ice fissures on Enceladus
+      p.strokeStyle='rgba(255,255,255,.78)';p.lineWidth=Math.max(1,r*.045);
+      for(let i=-2;i<=2;i++){p.beginPath();p.moveTo(i*r*.25,-r);p.bezierCurveTo(i*r*.12,-r*.35,(i+1)*r*.1,r*.25,i*r*.16,r);p.stroke();}
     }
-    if (level === 8) { // coconut fibres and three dark eyes
-      paint.strokeStyle='rgba(255,211,154,.34)';paint.lineWidth=Math.max(1,r*.035);
-      for(let k=-2;k<=2;k++){paint.beginPath();paint.quadraticCurveTo(k*r*.22-r*.18,-r*.45,k*r*.2+r*.12,r*.5);paint.stroke();}
-      paint.fillStyle='#392115';for(const ex of [-.2,0,.2]){paint.beginPath();paint.arc(ex*r,r*.15,r*.045,0,Math.PI*2);paint.fill();}
+    if (item.name === 'Pluto') { // Pluto's pale heart region
+      p.fillStyle='rgba(255,236,202,.78)';p.beginPath();p.moveTo(-r*.55,-r*.13);p.bezierCurveTo(-r*.62,-r*.68,-r*.12,-r*.67,0,-r*.30);p.bezierCurveTo(r*.22,-r*.66,r*.63,-r*.48,r*.55,-r*.04);p.bezierCurveTo(r*.5,r*.4,r*.06,r*.42,-r*.55,-r*.13);p.fill();
+      p.strokeStyle='rgba(111,76,67,.4)';p.lineWidth=Math.max(1,r*.025);p.beginPath();p.arc(-r*.18,r*.28,r*.26,.2,2.5);p.stroke();
     }
-    if (level === 9) { // pineapple diamond texture and crown
-      paint.save(); paint.beginPath();paint.ellipse(0,r*.08,r*.75,r*.86,0,0,Math.PI*2);paint.clip();
-      paint.strokeStyle='rgba(172,99,17,.58)';paint.lineWidth=Math.max(1,r*.045);
-      for(let k=-4;k<=4;k++){paint.beginPath();paint.moveTo(-r,k*r*.25);paint.lineTo(r,k*r*.25+r*.5);paint.moveTo(k*r*.25,-r);paint.lineTo(k*r*.25+r*.5,r);paint.stroke();}
-      paint.restore();
-      paint.fillStyle='#3dbd50';paint.strokeStyle='#218344';paint.lineWidth=Math.max(1,r*.04);
-      for(let i=0;i<5;i++){const a=-Math.PI/2+(i-2)*.32;paint.beginPath();paint.ellipse(Math.cos(a)*r*.26,-r*.76+Math.sin(a)*r*.12,r*.14,r*.39,a,0,Math.PI*2);paint.fill();paint.stroke();}
+    if (item.name === 'Europa') { // Europa's crossing ice cracks
+      p.strokeStyle='rgba(153,102,68,.65)';p.lineWidth=Math.max(1,r*.045);
+      for(let i=-2;i<=2;i++){p.beginPath();p.moveTo(-r, i*r*.36);p.lineTo(-r*.35,i*r*.36-r*.16);p.lineTo(r*.1,i*r*.36+r*.12);p.lineTo(r,i*r*.36-r*.08);p.stroke();}
     }
-    if (level === 10) { // watermelon stripe pattern
-      paint.save();paint.beginPath();paint.arc(0,0,r*.86,0,Math.PI*2);paint.clip();
-      paint.strokeStyle='rgba(5,106,54,.5)';paint.lineWidth=Math.max(2,r*.105);
-      for(let i=-2;i<=2;i++){paint.beginPath();paint.moveTo(i*r*.43,-r);paint.quadraticCurveTo(i*r*.25,0,i*r*.43,r);paint.stroke();}
-      paint.restore();
+    if (item.name === 'Io') { // Io's ochre volcanic deposits
+      for(const [cx,cy,cr] of [[-.38,-.27,.16],[.42,-.35,.12],[-.18,.4,.2],[.42,.32,.13]]){p.fillStyle='rgba(168,75,34,.65)';p.beginPath();p.arc(cx*r,cy*r,cr*r,0,Math.PI*2);p.fill();p.fillStyle='rgba(255,230,142,.55)';p.beginPath();p.arc(cx*r,cy*r,cr*r*.5,0,Math.PI*2);p.fill();}
     }
-    if ([0,2,3,5,6,10].includes(level)) { // stem and/or leaf
-      paint.strokeStyle='#80501d';paint.lineWidth=Math.max(1.3,r*.06);paint.beginPath();paint.moveTo(0,-r*.72);paint.quadraticCurveTo(r*.02,-r*.92,r*.12,-r*1.02);paint.stroke();
-      paint.fillStyle='#42c84d';paint.strokeStyle='#167a37';paint.lineWidth=Math.max(1,r*.035);
-      paint.beginPath();paint.ellipse(r*.26,-r*.88,r*.24,r*.105,-.48,0,Math.PI*2);paint.fill();paint.stroke();
+    if (item.name === 'Titan') { // Titan haze bands
+      p.strokeStyle='rgba(255,221,151,.5)';p.lineWidth=r*.14;for(let k=-2;k<=2;k++){p.beginPath();p.moveTo(-r,k*r*.37);p.quadraticCurveTo(0,k*r*.37+r*.16,r,k*r*.37);p.stroke();}
     }
-    // Gloss, friendly kawaii face, cheeks and smile on every fruit.
-    paint.beginPath();paint.ellipse(-r*.3,-r*.4,r*.24,r*.12,-.65,0,Math.PI*2);paint.fillStyle='rgba(255,255,255,.62)';paint.fill();
-    paint.beginPath();paint.ellipse(-r*.46,-r*.12,r*.065,r*.12,-.4,0,Math.PI*2);paint.fillStyle='rgba(255,255,255,.46)';paint.fill();
-    const eyeY=r*.07,eyeX=r*.25,eyeR=Math.max(1.35,r*.105);
-    paint.fillStyle='#302039';
-    for(const ex of [-eyeX,eyeX]){paint.beginPath();paint.ellipse(ex,eyeY,eyeR*.78,eyeR*1.2,0,0,Math.PI*2);paint.fill();paint.beginPath();paint.arc(ex-eyeR*.2,eyeY-eyeR*.38,eyeR*.31,0,Math.PI*2);paint.fillStyle='#fff';paint.fill();paint.fillStyle='#302039';}
-    paint.fillStyle='rgba(255,102,133,.5)';
-    paint.beginPath();paint.ellipse(-r*.48,r*.27,r*.13,r*.075,0,0,Math.PI*2);paint.fill();
-    paint.beginPath();paint.ellipse(r*.48,r*.27,r*.13,r*.075,0,0,Math.PI*2);paint.fill();
-    paint.beginPath();paint.moveTo(-r*.17,r*.34);paint.quadraticCurveTo(0,r*.61,r*.19,r*.34);
-    paint.strokeStyle='#65213d';paint.lineWidth=Math.max(1.1,r*.06);paint.lineCap='round';paint.stroke();
-    paint.restore();
+    if (item.name === 'Mars') { // Mars rust plains and polar cap
+      p.fillStyle='rgba(96,42,36,.42)';p.beginPath();p.ellipse(-r*.2,r*.25,r*.42,r*.16,-.4,0,Math.PI*2);p.fill();p.fillStyle='rgba(255,239,218,.86)';p.beginPath();p.ellipse(0,-r*.79,r*.3,r*.12,0,0,Math.PI*2);p.fill();
+    }
+    if (item.name === 'Venus') { // Venus cloud swirls
+      p.strokeStyle='rgba(255,239,188,.58)';p.lineWidth=r*.13;for(let k=-2;k<=2;k++){p.beginPath();p.ellipse(0,k*r*.31,r*.78,r*.14,.18,0,Math.PI*2);p.stroke();}
+    }
+    if (item.name === 'Earth') { // Earth oceans, land masses and white clouds
+      p.fillStyle='#4cae65';p.beginPath();p.moveTo(-r*.68,-r*.26);p.lineTo(-r*.35,-r*.53);p.lineTo(-r*.1,-r*.34);p.lineTo(-r*.22,-r*.05);p.lineTo(-r*.5,r*.05);p.lineTo(-r*.58,r*.38);p.lineTo(-r*.78,r*.2);p.closePath();p.fill();
+      p.beginPath();p.moveTo(r*.18,-r*.72);p.lineTo(r*.55,-r*.45);p.lineTo(r*.42,-r*.12);p.lineTo(r*.72,r*.08);p.lineTo(r*.4,r*.5);p.lineTo(r*.15,r*.26);p.lineTo(r*.2,-r*.1);p.closePath();p.fill();
+      p.strokeStyle='rgba(255,255,255,.72)';p.lineWidth=r*.10;p.beginPath();p.ellipse(-r*.25,-r*.15,r*.48,r*.12,-.4,0,Math.PI*2);p.stroke();p.beginPath();p.ellipse(r*.4,r*.38,r*.35,r*.09,.3,0,Math.PI*2);p.stroke();
+    }
+    if (item.name === 'Neptune' || item.name === 'Uranus') { // ice giant atmospheric bands
+      p.strokeStyle=item.name==='Neptune'?'rgba(157,217,255,.52)':'rgba(227,255,255,.55)';p.lineWidth=r*.13;for(let k=-2;k<=2;k++){p.beginPath();p.ellipse(0,k*r*.34,r*.96,r*.11,0,0,Math.PI*2);p.stroke();}
+    }
+    if (item.name === 'Saturn') { // Saturn cloud bands
+      p.strokeStyle='rgba(255,246,208,.54)';p.lineWidth=r*.13;for(let k=-2;k<=2;k++){p.beginPath();p.ellipse(0,k*r*.34,r*.92,r*.12,0,0,Math.PI*2);p.stroke();}
+    }
+    if (item.name === 'Jupiter') { // Jupiter's strong bands and Great Red Spot
+      const bands=['rgba(140,82,57,.44)','rgba(255,233,190,.52)','rgba(173,105,72,.5)','rgba(255,242,210,.48)'];
+      bands.forEach((c,i)=>{p.strokeStyle=c;p.lineWidth=r*.12;p.beginPath();p.ellipse(0,(-.58+i*.38)*r,r*.98,r*.12,(i%2?-.05:.04),0,Math.PI*2);p.stroke();});
+      p.fillStyle='#bd694f';p.beginPath();p.ellipse(r*.35,r*.2,r*.24,r*.14,-.12,0,Math.PI*2);p.fill();p.strokeStyle='rgba(255,218,185,.5)';p.lineWidth=r*.035;p.stroke();
+    }
+    // Subtle craters on early bodies and a soft polar highlight on all spheres.
+    p.restore();
+    p.beginPath();p.ellipse(-r*.3,-r*.42,r*.25,r*.1,-.65,0,Math.PI*2);p.fillStyle='rgba(255,255,255,.28)';p.fill();
+    // Physically-inspired sphere shading: dark terminator, reflected light and a restrained atmospheric rim.
+    p.save();
+    const shade = p.createRadialGradient(r*.58, r*.02, r*.08, r*.30, r*.06, r*1.12);
+    shade.addColorStop(0, 'rgba(2,7,22,0)');
+    shade.addColorStop(.58, 'rgba(2,7,22,.08)');
+    shade.addColorStop(1, 'rgba(1,4,16,.78)');
+    p.fillStyle = shade; p.beginPath(); p.arc(0,0,r*.94,0,Math.PI*2); p.fill();
+    p.restore();
+    // A fine limb highlight gives a spherical space-object silhouette, not a mascot/character face.
+    p.beginPath(); p.arc(0,0,r*.925,-2.55,-.38);
+    p.strokeStyle = item.kind === 'planet' ? 'rgba(176,220,255,.34)' : 'rgba(228,239,255,.24)';
+    p.lineWidth = Math.max(1, r*.035); p.stroke();
+    p.restore(); p.save(); p.translate(x,y); p.rotate(angle);
+    if (item.name==='Saturn' || item.name==='Uranus') {p.save();p.rotate(item.name==='Saturn'?-.18:.25);p.beginPath();p.ellipse(0,0,r*1.48,r*.36,0,Math.PI*.05,Math.PI*.95);p.strokeStyle=item.name==='Saturn'?'rgba(255,239,194,.95)':'rgba(174,232,245,.7)';p.lineWidth=Math.max(3,r*.2);p.stroke();p.restore();}
+    p.restore();
   }
 
-  function paintPreviewFruit(host, level, radius) {
+  function paintPreviewBody(host, level, radius) {
     if (!host) return;
-    const iconCanvas = host.querySelector('.next-fruit-canvas');
+    const iconCanvas = host.querySelector('.next-world-canvas');
     if (!iconCanvas) return;
     const iconContext = iconCanvas.getContext('2d');
     iconContext.clearRect(0, 0, iconCanvas.width, iconCanvas.height);
-    drawFruit({ x: 32, y: 34, radius, level: Number(level), angle: -.05, squashX: 1, squashY: 1 }, iconContext);
-    host.setAttribute('aria-label', `Next fruit: ${FRUITS[level].name}`);
+    drawCelestialBody({ x: 32, y: 34, radius, level: Number(level), angle: -.05, squashX: 1, squashY: 1 }, iconContext);
+    host.setAttribute('aria-label', `Next world: ${CELESTIAL_BODIES[level].name}`);
   }
 
+  function buildEvolutionTrack() {
+    const track = $('evolutionTrack');
+    track.innerHTML = '';
+    CELESTIAL_BODIES.forEach((world, level) => {
+      const node = document.createElement('span'); node.className = 'evolution-world';
+      node.dataset.level = String(level); node.title = `${world.name} · ${world.diameterKm.toLocaleString('en-US')} km`; node.setAttribute('aria-label', `${world.name}, diameter about ${world.diameterKm} kilometres`);
+      const icon = document.createElement('canvas'); icon.className = 'evolution-canvas'; icon.width = 64; icon.height = 64; icon.setAttribute('aria-hidden','true');
+      node.appendChild(icon); track.appendChild(node);
+      if (level < CELESTIAL_BODIES.length - 1) { const arrow = document.createElement('span'); arrow.className='evolution-arrow'; arrow.textContent='›'; arrow.setAttribute('aria-hidden','true'); track.appendChild(arrow); }
+    });
+  }
   function drawEvolutionIcons() {
-    document.querySelectorAll('.evolution-fruit[data-level]').forEach(node => {
-      const iconCanvas = node.querySelector('.evolution-canvas');
-      if (!iconCanvas) return;
-      const iconContext = iconCanvas.getContext('2d');
-      iconContext.clearRect(0, 0, iconCanvas.width, iconCanvas.height);
-      const level = Number(node.dataset.level);
-      const radius = 8 + level * 1.55; // the evolution strip visibly grows from tiny cherry to large watermelon
-      drawFruit({ x: 32, y: 34, radius, level, angle: -.06, squashX: 1, squashY: 1 }, iconContext);
+    document.querySelectorAll('.evolution-world[data-level]').forEach(node => {
+      const iconCanvas = node.querySelector('.evolution-canvas'); if (!iconCanvas) return;
+      const iconContext = iconCanvas.getContext('2d'); iconContext.clearRect(0, 0, iconCanvas.width, iconCanvas.height);
+      const level = Number(node.dataset.level); const radius = 5 + level * 1.25;
+      drawCelestialBody({ x: 32, y: 34, radius, level, angle: -.06, squashX: 1, squashY: 1 }, iconContext);
     });
   }
 
   function drawAim() {
     if (state !== 'playing' || bombMode) return;
-    const radius = fruitRadius(currentLevel);
+    const radius = worldRadius(currentLevel);
     const x = clamp(pointerX, radius + 9, width - radius - 9);
     const top = 23;
     ctx.save();
@@ -1029,7 +1010,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     ctx.beginPath(); ctx.moveTo(x, top + 22); ctx.lineTo(x, Math.min(height - 110, 180)); ctx.stroke();
     ctx.setLineDash([]);
     ctx.globalAlpha = .68;
-    drawFruit({ x, y: 58 + radius * .18, radius, level: currentLevel });
+    drawCelestialBody({ x, y: 58 + radius * .18, radius, level: currentLevel });
     ctx.restore();
   }
 
@@ -1056,7 +1037,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     for (const p of particles) {
       ctx.save(); ctx.globalAlpha = clamp(p.life / p.maxLife, 0, 1);
       ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
-      ctx.font = `${Math.max(8, p.size * 2.3)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+      ctx.font = `${Math.max(8, p.size * 2.3)}px "Segoe UI Emoji","Noto Color Emoji",sans-serif`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.emoji, 0, 0);
       ctx.restore();
     }
@@ -1071,13 +1052,13 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   let pointerY = height * .45;
   function render() {
     drawBackground(); drawDangerLine(); drawAim();
-    // Draw smaller fruits first so the closest fruit is visually on top.
+    // Draw smaller worlds first so the closest world is visually on top.
     const sorted = bodies.slice().sort((a, b) => a.radius - b.radius);
-    for (const body of sorted) drawFruit(body);
+    for (const body of sorted) drawCelestialBody(body);
     drawParticles(); drawBombAim();
     if (state === 'playing' && bodies.length >= CONFIG.maxBodies - 4) {
       ctx.save(); ctx.fillStyle = 'rgba(255,215,122,.88)'; ctx.font = '900 10px system-ui'; ctx.textAlign = 'center';
-      ctx.fillText('BASKET IS FULL — MERGE SOME FRUITS!', width / 2, height - 24); ctx.restore();
+      ctx.fillText('ORBIT CHAMBER FULL — MERGE WORLDS!', width / 2, height - 24); ctx.restore();
     }
   }
 
@@ -1129,7 +1110,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     if (!pointerDown) return;
     const point = pointerPosition(event); pointerX = point.x; pointerY = point.y; pointerDown = false;
     if (state !== 'playing') return;
-    if (bombMode) useBomb(point.x, point.y); else spawnFruit();
+    if (bombMode) useBomb(point.x, point.y); else dropCelestialBody();
   }
   canvas.addEventListener('pointerup', finishPointer, { passive: false });
   canvas.addEventListener('pointercancel', () => { pointerDown = false; }, { passive: true });
@@ -1156,13 +1137,13 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   $('bombBtn').addEventListener('click', () => {
     if (state !== 'playing' || bombs <= 0) return;
     bombMode = !bombMode; pointerDown = false; updateHud();
-    if (bombMode) showCombo('TAP A FRUIT');
+    if (bombMode) showCombo('SELECT A WORLD');
   });
-  $('swapBtn').addEventListener('click', swapFruit);
+  $('swapBtn').addEventListener('click', swapCelestialBody);
   $('undoBtn').addEventListener('click', undoLastDrop);
   function setSoundEnabled(enabled) {
     soundOn = !!enabled;
-    try { localStorage.setItem('fruitMerge2Sound', String(soundOn)); } catch (_) {}
+    try { localStorage.setItem('solarMergeSound', String(soundOn)); } catch (_) {}
     updatePreferenceButtons();
     if (soundOn) tone(520, .09, 'sine', .025, 720);
   }
@@ -1170,7 +1151,7 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   $('soundSettingBtn').addEventListener('click', () => setSoundEnabled(!soundOn));
   $('vibrationBtn').addEventListener('click', () => {
     vibrationOn = !vibrationOn;
-    try { localStorage.setItem('fruitMerge2Vibration', String(vibrationOn)); } catch (_) {}
+    try { localStorage.setItem('solarMergeVibration', String(vibrationOn)); } catch (_) {}
     updatePreferenceButtons();
   });
   $('fullBtn').addEventListener('click', async () => {
@@ -1186,8 +1167,8 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
     if (state !== 'playing') return;
     if (event.key === 'ArrowLeft') pointerX = clamp(pointerX - 18, 25, width - 25);
     else if (event.key === 'ArrowRight') pointerX = clamp(pointerX + 18, 25, width - 25);
-    else if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); spawnFruit(); }
-    else if (event.key.toLowerCase() === 's') swapFruit();
+    else if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); dropCelestialBody(); }
+    else if (event.key.toLowerCase() === 's') swapCelestialBody();
     else if (event.key.toLowerCase() === 'z') undoLastDrop();
   });
   document.addEventListener('visibilitychange', () => {
@@ -1201,8 +1182,9 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   window.addEventListener('orientationchange', () => window.setTimeout(resizeCanvas, 160), { passive: true });
 
   // Initial display and animation loop.
+  buildEvolutionTrack();
   drawEvolutionIcons();
-  soundOn = readPreference('fruitMerge2Sound', true);
+  soundOn = readPreference('solarMergeSound', true);
   updatePreferenceButtons();
   bestEl.textContent = formatNumber(best);
   updateStatsScreen();
@@ -1213,9 +1195,9 @@ button:focus-visible{outline:3px solid #ffcf45;outline-offset:3px}
   window.requestAnimationFrame(frame);
 
   // A tiny read-only hook supports automated smoke tests; it exposes no game controls.
-  Object.defineProperty(window, '__FRUIT_MERGE_2_STATUS__', {
+  Object.defineProperty(window, '__SOLAR_MERGE_STATUS__', {
     configurable: false, enumerable: false,
-    get: () => ({ state, score, best, fruits: bodies.length, width, height, hud: scoreEl.textContent, bombs, swaps, currentLevel, nextLevel, afterNextLevel, combo, gameMode, dropCount, modeTimer, undoUsed, hasUndo: !!undoSnapshot, reviveUsed, completedThisRun, fruitLevels: FRUITS.map(fruit => ({ name: fruit.name, radius: fruit.radius })), bodyKinematics: bodies.slice(0,5).map(body => ({id:body.id,level:body.level,x:body.x,y:body.y,angle:body.angle,angularVelocity:body.angularVelocity})), stats: { ...stats } })
+    get: () => ({ state, score, best, worlds: bodies.length, width, height, hud: scoreEl.textContent, bombs, swaps, currentLevel, nextLevel, afterNextLevel, combo, gameMode, dropCount, modeTimer, undoUsed, hasUndo: !!undoSnapshot, reviveUsed, completedThisRun, worldLevels: CELESTIAL_BODIES.map(world => ({ name: world.name, type: world.kind, diameterKm: world.diameterKm, radius: world.radius })), bodyKinematics: bodies.slice(0,5).map(body => ({id:body.id,level:body.level,x:body.x,y:body.y,angle:body.angle,angularVelocity:body.angularVelocity})), stats: { ...stats } })
   });
 })();
 </script>
